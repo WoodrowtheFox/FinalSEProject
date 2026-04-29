@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'view/login_screen.dart';
+import 'views/login_screen.dart';
 import 'package:flutter_dropdown_alert/dropdown_alert.dart';
-import 'view/profile_screen.dart';
+import 'views/profile_screen.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();

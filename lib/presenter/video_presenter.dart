@@ -1,4 +1,4 @@
-import '../model/video_model.dart';
+import '../models/video_model.dart';
 import 'package:youtube_explode_dart/youtube_explode_dart.dart';
 
 class VideoPresenter {

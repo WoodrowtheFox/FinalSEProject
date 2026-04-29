@@ -1,4 +1,4 @@
-import 'package:finaleproject/view/profile_screen.dart';
+import 'package:finaleproject/views/profile_screen.dart';
 import 'package:flutter/material.dart';
 import '../presenter/auth_presenter.dart';
 import 'login_screen.dart';

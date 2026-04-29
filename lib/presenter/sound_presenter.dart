@@ -1,4 +1,4 @@
-import 'package:finaleproject/model/sound_model.dart';
+import 'package:finaleproject/models/sound_model.dart';
 import 'package:youtube_explode_dart/youtube_explode_dart.dart';
 
 class SoundPresenter {
