@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../models/softwareJob_row.dart';
+import '../models/softwareSalaries_row.dart';
 
 class JobDetailView extends StatelessWidget {
   final JobRow row;

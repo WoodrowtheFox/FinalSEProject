@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import '../models/softwareJob_row.dart';
-import '../presenters/software_jobs_presenter.dart';
-import '../views/softwareJobs_viewContract.dart';
+import '../models/softwareSalaries_row.dart';
+import '../presenters/software_salaries_presenter.dart';
+import 'softwareSalaries_viewContract.dart';
 
-class JobsListView extends StatefulWidget {
-  const JobsListView({super.key});
+class SoftwareJobsListView extends StatefulWidget {
+  const SoftwareJobsListView({super.key});
 
   @override
-  State<JobsListView> createState() => _JobsListViewState();
+  State<SoftwareJobsListView> createState() => _SoftwareJobsListViewState();
 }
 
-class _JobsListViewState extends State<JobsListView> implements JobsView {
+class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements JobsView {
   late JobsPresenter presenter;
   List<JobRow> rows = [];
   bool loading = false;
@@ -19,7 +19,7 @@ class _JobsListViewState extends State<JobsListView> implements JobsView {
   @override
   void initState() {
     super.initState();
-    presenter = JobsPresenterImpl(this); // inject this view into presenter
+    presenter = SoftwareSalariesPresenter(this); // inject this view into presenter
     presenter.loadData();
   }
 

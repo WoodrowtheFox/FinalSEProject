@@ -1,4 +1,4 @@
-import '../models/softwareJob_row.dart';
+import '../models/softwareSalaries_row.dart';
 import 'package:flutter/material.dart';
 
 abstract class JobsView {

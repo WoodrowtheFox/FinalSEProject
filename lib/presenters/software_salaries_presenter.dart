@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
-import '../models/softwareJob_row.dart';
-import '../views/softwareJobs_viewContract.dart';
+import '../models/softwareSalaries_row.dart';
+import '../views/softwareSalaries_viewContract.dart';
 import '../models/csvReader.dart';
-import '../views/software_jobs_detail_view.dart';
+import '../views/software_salaries_detail_view.dart';
 
-class JobsPresenterImpl implements JobsPresenter {
+class SoftwareSalariesPresenter implements JobsPresenter {
   final JobsView view;
 
-  static const path =
-      r"C:\flutter projects\FinalSEProject\Datasets\Fixed Future of Jobs AI Dataset.csv";
+  static const path = CSVReader.softwareSalaries;
 
-  JobsPresenterImpl(this.view);
+  SoftwareSalariesPresenter(this.view);
 
   @override
   Future<void> loadData() async {
