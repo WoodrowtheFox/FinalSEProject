@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'dart:io';
 import 'package:csv/csv.dart';
 
@@ -9,18 +8,18 @@ class CSVReader {
     r"C:\flutter projects\FinalSEProject\Datasets\Fixed Software Engineer Salaries.csv",
   ];
 
-  static Future<List<List<dynamic>>> readCSV(String filePath) async {
-    if (!_allowedPaths.contains(filePath)) {
+  static Future<List<List<dynamic>>> readCSV(String filePath) async { 
+    if (!_allowedPaths.contains(filePath)) { // Check if the file path is allowed
       throw Exception('Invalid file path');
     }
 
     final file = File(filePath);
-    if (!await file.exists()) {
+    if (!await file.exists()) { // Check if the file exists
       throw Exception('File not found: $filePath');
     }
 
-    final content = await file.readAsString();
-    return const CsvToListConverter().convert(content);
+    final content = await file.readAsString(); // Read the file content as a string
+    return const CsvToListConverter().convert(content); // Convert the CSV content to a list of lists
   }
 
   /// Returns only the header row (first row) as a List<String>.
