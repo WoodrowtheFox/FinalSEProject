@@ -15,7 +15,6 @@ dependencies:
   app_usage: ^4.1.0
   flutter:
     sdk: flutter
-  flutter_local_notifications: ^18.0.0
   timezone: ^0.9.4
   flutter_dropdown_alert: ^1.0.7
   firebase_messaging: ^16.1.3

@@ -113,7 +113,6 @@ class _ProfileScreenState extends State<ProfileScreen>{
               TextButton(
                 onPressed: () async {
                   await _profilePresenter.updateimage(url_cont.text.trim());
-                  AlertController.show("Points Notification", "You got 150 points!", TypeAlert.success);
                   Navigator.of(context).pop();
                   setState(() {
                     url = url_cont.text.trim();
@@ -160,18 +159,6 @@ class _ProfileScreenState extends State<ProfileScreen>{
             radius: 50,
             backgroundColor: Theme.of(context).colorScheme.primary,
           ),
-        const SizedBox(height: 15),
-        ElevatedButton.icon(
-            onPressed: () => updateprofilepicture(),
-            icon: const Icon(Icons.picture_in_picture),
-            label: Text('Change Profile Picture'),
-            style: ElevatedButton.styleFrom(
-              minimumSize: const Size.fromHeight(50),
-              foregroundColor: Colors.black,
-              backgroundColor: Theme.of(context).colorScheme.primary,
-              ),
-            ),
-        const SizedBox(height: 24),
         Card(
           elevation: 4,
           shape: RoundedRectangleBorder(
@@ -183,7 +170,18 @@ class _ProfileScreenState extends State<ProfileScreen>{
             subtitle: Text(email),
           ),
           ),
-          const SizedBox(height: 15),
+        const SizedBox(height: 15),
+        ElevatedButton.icon(
+            onPressed: () => updateprofilepicture(),
+            icon: const Icon(Icons.picture_in_picture),
+            label: Text('Change Profile Picture'),
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+        const SizedBox(height: 15),
           ElevatedButton.icon(
             onPressed: () => updatename(),
             icon: const Icon(Icons.edit_attributes),
@@ -202,7 +200,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               handlenotifications(Notification);
             });}, 
             activeThumbColor: Theme.of(context).colorScheme.primary,),
-          Text('Enable Notifications'),
+          Center(child: Text('Enable Notifications')),
           const SizedBox(height: 15),
           Switch(
             value: lightmode, 
@@ -211,7 +209,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               handlelightmode(lightmode);
             });}, 
             activeThumbColor: Theme.of(context).colorScheme.primary,),
-          Text('Enable Dark Mode'),
+          Center(child: Text('Enable Dark Mode')),
           const SizedBox(height: 15),
           ElevatedButton.icon(
             onPressed: () => _logout(context),

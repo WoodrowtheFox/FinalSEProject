@@ -5,6 +5,7 @@ import 'signup_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../presenter/profile_presenter.dart';
+import 'package:finaleproject/view/guest_profile.dart';
 
 
 class LoginScreen extends StatefulWidget{
@@ -52,6 +53,24 @@ class _LoginScreenState extends State<LoginScreen>{
     }}
   }
 
+  void _handleGuest() async {
+    final error = await _presenter.login(
+      "guestemail@gmail.com",
+      "iamaguest",
+    );
+    if (!mounted) return;
+
+    if(error != null) {
+      setState(() => _errorMessage = error);
+    } else {
+      if (mounted) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const GuestProfile()), 
+        );
+    }}
+  }
+
   Future<UserCredential?> signInWithGoogle() async {
   try {
     final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
@@ -84,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen>{
   Widget build(BuildContext context){
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Sleep Login'),
+        title: const Text('Job Login'),
         automaticallyImplyLeading: false,
         ),
       body: Padding(
@@ -114,6 +133,18 @@ class _LoginScreenState extends State<LoginScreen>{
                 await _profilepresenter.addProfile(' ');}, 
               icon: const Icon(Icons.android_rounded),
               label: const Text('Sign in with Google'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(50),
+              ),
+              ),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              onPressed: () async {
+                await _handleGuest;
+                }, 
+              icon: const Icon(Icons.question_mark_outlined),
+              label: const Text('Sign in as a Guest'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 minimumSize: const Size.fromHeight(50),
