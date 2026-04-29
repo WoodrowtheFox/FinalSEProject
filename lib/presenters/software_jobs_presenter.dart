@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/softwareJob_row.dart';
 import '../views/softwareJobs_viewContract.dart';
 import '../models/csvReader.dart';
-import '../views/job_detail_view.dart';
+import '../views/software_jobs_detail_view.dart';
 
 class JobsPresenterImpl implements JobsPresenter {
   final JobsView view;
