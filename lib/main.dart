@@ -32,8 +32,3 @@ class JobApp extends StatelessWidget {
   }
 }
 
-// TODO: make this once login/signup screens exist
-//class SplashScreen extends StatelessWidget {
-  //const SplashScreen({super.key});
-
-//}

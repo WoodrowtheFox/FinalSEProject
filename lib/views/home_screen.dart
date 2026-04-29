@@ -23,8 +23,23 @@ class MainScreen extends State<HomeScreen>{
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text('Job App!!'),
+        title: _selectedIndex == 0 ? 
+          Text('Home', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),) : 
+          Text('Dif. Screen '),
+        leading: IconButton(
+          icon: Icon(Icons.settings),
+          onPressed: () => _onNavButtonTapped(0)
+        ),
+        //homescreen button on the right
+        actions: [
+          IconButton(
+            icon: Icon(Icons.home),
+            onPressed: () => _onNavButtonTapped(0)
+          )
+        ]
       ),
+
+
       //Put your screens in here, and the button should link to the index of the screen in the list 
       body: IndexedStack(
         index: _selectedIndex,
