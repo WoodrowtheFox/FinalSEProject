@@ -1,20 +1,17 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(const JobApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class JobApp extends StatelessWidget {
+  const JobApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
+    return  MaterialApp(
+      title: 'Job App',
+      
     );
   }
 }
