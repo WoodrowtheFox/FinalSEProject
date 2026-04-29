@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../views/software_salaries_list_view.dart';
 
 void main() {
   runApp(const MainApp());

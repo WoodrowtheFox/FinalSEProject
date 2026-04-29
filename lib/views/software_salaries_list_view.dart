@@ -11,10 +11,11 @@ class SoftwareJobsListView extends StatefulWidget {
 }
 
 class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements JobsView {
-  late JobsPresenter presenter;
+  late SoftwareSalariesPresenter presenter;
   List<JobRow> rows = [];
   bool loading = false;
   String? error;
+  bool _isFilled = false;
 
   @override
   void initState() {
@@ -42,7 +43,7 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Jobs')),
+      appBar: AppBar(title: const Text('Software Engineering Salaries')),
       body: _buildBody(),
     );
   }
@@ -59,8 +60,31 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: ElevatedButton(
-            onPressed: () => presenter.onRowTapped(row, context),
-            child: Text(row.getValue('Job Title')), // use your actual column name
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),  
+          onPressed: () => presenter.onRowTapped(row, context),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(row.getValue('Job Title')),
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _isFilled = !_isFilled;
+                    });
+                    presenter.onIconTapped(row, context);
+                  }, // your icon action
+                    child: Icon(
+                      _isFilled ? Icons.bookmark : Icons.bookmark_border,
+                    size: 16,
+                    color: _isFilled ? Colors.blue : null,
+                    ),
+                ),
+              ],
+            ),
           ),
         );
       },

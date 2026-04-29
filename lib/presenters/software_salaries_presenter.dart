@@ -9,6 +9,8 @@ class SoftwareSalariesPresenter implements JobsPresenter {
 
   static const path = CSVReader.softwareSalaries;
 
+  List<JobRow> favorites = [];
+
   SoftwareSalariesPresenter(this.view);
 
   @override
@@ -38,5 +40,9 @@ class SoftwareSalariesPresenter implements JobsPresenter {
       context,
       MaterialPageRoute(builder: (_) => JobDetailView(row: row)),
     );
+  }
+
+  void onIconTapped(JobRow row, BuildContext context) {
+    favorites.add(row);
   }
 }
