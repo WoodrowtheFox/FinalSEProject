@@ -12,8 +12,8 @@ class VideoPresenter {
 
     //For videos that should in all Users videos
     if(videos.isEmpty){
-      videos.add(VideoModel(video_ids: ['https://www.youtube.com/watch?v=t0kACis_dJE', 'https://www.youtube.com/watch?v=aSbz27tynn8'], video_titles: ['6 tips for better sleep | Sleeping with Science, a TED series',
-      'Zora\'s Domain [12 Hours] - Zelda Ocarina of Time']));
+      videos.add(VideoModel(video_ids: ['https://www.youtube.com/watch?v=U0YdO6zGSHk', 'https://www.youtube.com/watch?v=ERJh8mZR5Rs', 'https://www.youtube.com/watch?v=rw4s4M3hFfs'], video_titles: ['Top 10 Most Common Job Interview Questions ANSWERED',
+      'The Top Paying Tech Companies', 'Google Coding Interview With A Normal Software Engineer']));
     }
     _videos
     ..clear()
