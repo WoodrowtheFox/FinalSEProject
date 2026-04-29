@@ -1,79 +1,39 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'views/login_screen.dart';
-import 'package:flutter_dropdown_alert/dropdown_alert.dart';
-import 'views/profile_screen.dart';
+import 'views/home_screen.dart';
 
-void main() async{
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  runApp(const SleepApp());
+void main() {
+  runApp(const JobApp());
 }
 
-class SleepApp extends StatelessWidget{
-  const SleepApp({super.key});
+class JobApp extends StatelessWidget {
+  const JobApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Sleep App',
-      builder: (context, child) => Stack(
-    children: [
-      child!,
-      DropdownAlert(successBackground: Colors.lightBlue)]), 
+    return  MaterialApp(
+      title: 'Job App',
+      //definitions of light/default theme stuff
       theme: ThemeData(
-       colorScheme: ColorScheme.dark().copyWith(
-        primary: Colors.lightBlue,
-        secondary: Colors.lightBlue[100],
-        onPrimary: Colors.black,
-        onSecondary: Color(0xff555555)
-       ),
-       timePickerTheme: TimePickerThemeData(
-        dayPeriodColor: Colors.lightBlue[100],
-        hourMinuteColor: WidgetStateColor.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return Colors.lightBlue;
-          } else {
-            return ThemeData.dark().colorScheme.surface;
-          }
-        }), 
-        entryModeIconColor: Colors.lightBlue
-       ),
+        colorScheme: ColorScheme.light().copyWith(
+          surface: Color(0xFFFFFDD0),
+          primary: Color(0xFF125D0D),
+        ),
       ),
-      home: const SplashScreen(),
+      //definitions of dark theme stuff
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.dark().copyWith(
+          primary: Color(0xFF125D0D),
+        ),
+      ),
+      themeMode: ThemeMode.light,
+      home: const HomeScreen(),
+      
     );
   }
 }
 
-class SplashScreen extends StatelessWidget {
-  const SplashScreen({super.key});
+// TODO: make this once login/signup screens exist
+//class SplashScreen extends StatelessWidget {
+  //const SplashScreen({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(), 
-      builder: (context, snapshot){
-        if(snapshot.connectionState == ConnectionState.waiting){
-          return const Scaffold(
-            backgroundColor: Colors.purpleAccent,
-            body: Center(
-              child: Text(
-                'Sleep Scrum Boys',
-                style: TextStyle(
-                  fontSize: 28,
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
-                ),
-                ),
-              ), 
-            );
-          }
-        if (snapshot.hasData && snapshot.data != null) {
-          return ProfileScreen();
-        }
-        return const LoginScreen();
-      },
-    );
-  }
-}
+//}
