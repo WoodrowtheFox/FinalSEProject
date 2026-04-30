@@ -16,7 +16,7 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
   List<JobRow> _filteredRows = [];         // holds the filtered results
   bool loading = false;
   String? error;
-  final Set<String> _bookmarked = {};
+  final Set<JobRow> _bookmarked = {};
   bool _isSearching = false;               // toggles the search bar
   final TextEditingController _searchController = TextEditingController();
 
@@ -114,6 +114,8 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
       itemCount: _filteredRows.length,
       itemBuilder: (context, index) {
         final row = _filteredRows[index];
+        final isBookmarked = _bookmarked.contains(row); // uses object identity
+        final jobTitle = row.getValue('Job Title');
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: ElevatedButton(
@@ -140,14 +142,18 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
                 GestureDetector(
                   onTap: () {
                     setState(() {
-                      _isFilled = !_isFilled;
+                      if (isBookmarked) {
+                        _bookmarked.remove(row);
+                      } else {
+                        _bookmarked.add(row);
+                      }
                     });
                     presenter.onIconTapped(row, context);
                   },
                   child: Icon(
-                    _isFilled ? Icons.bookmark : Icons.bookmark_border,
+                    isBookmarked ? Icons.bookmark : Icons.bookmark_border,
                     size: 24,
-                    color: _isFilled ? Colors.blue : null,
+                    color: isBookmarked ? Colors.blue : null,
                   ),
                 ),
               ],
