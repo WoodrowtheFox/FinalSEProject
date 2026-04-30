@@ -1,5 +1,7 @@
+import 'package:finaleproject/views/profile_screen.dart';
+import 'package:finaleproject/views/sound_view.dart';
+import 'package:finaleproject/views/video_view.dart';
 import 'package:flutter/material.dart';
-
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -44,7 +46,10 @@ class MainScreen extends State<HomeScreen>{
       body: IndexedStack(
         index: _selectedIndex,
         children: [
-          _buildHomeScreen()
+          _buildHomeScreen(),
+          ProfileScreen(),
+          SoundView(),
+          VideoView(),
         ],
       )
     );
@@ -95,7 +100,7 @@ class MainScreen extends State<HomeScreen>{
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 25),
           child: ElevatedButton.icon(
-            onPressed: () => _onNavButtonTapped(0), 
+            onPressed: () => _onNavButtonTapped(3), 
             icon: Icon(Icons.play_arrow, color: Theme.of(context).colorScheme.onPrimary, size: 20),
             label: Text('Videos', style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.onPrimary)),
             style: ElevatedButton.styleFrom(
@@ -109,7 +114,7 @@ class MainScreen extends State<HomeScreen>{
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 25),
           child: ElevatedButton.icon(
-            onPressed: () => _onNavButtonTapped(0), 
+            onPressed: () => _onNavButtonTapped(2), 
             icon: Icon(Icons.music_note, color: Theme.of(context).colorScheme.onPrimary, size: 20),
             label: Text('Prep-Music', style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.onPrimary)),
             style: ElevatedButton.styleFrom(
