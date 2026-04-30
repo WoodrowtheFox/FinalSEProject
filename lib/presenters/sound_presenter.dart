@@ -1,4 +1,4 @@
-import 'package:finaleproject/presenters/sound_model.dart';
+import 'package:finaleproject/models/sound_model.dart';
 
 class SoundPresenter {
 
@@ -11,7 +11,7 @@ class SoundPresenter {
 
     //For videos that should in all Users videos
     if(song.isEmpty){
-      song.add(SoundModel(sound_ids: ['https://sound-effects-media.bbcrewind.co.uk/mp3/NHU05080067.mp3'], sound_titles: ['Ocean Waves']));
+      song.add(SoundModel(sound_id: 'https://sound-effects-media.bbcrewind.co.uk/mp3/NHU05080067.mp3', sound_title: 'Ocean Waves'));
     }
     _songs
     ..clear()
@@ -19,15 +19,26 @@ class SoundPresenter {
   }
 
   Future<void> addsong(String songid, String songtitle) async {
-    if (_songs.isEmpty) {
-    await SoundModel.addvideo([songid], [songtitle]);
-  } else {
-    _songs[0].sound_ids.add(songid);
-    _songs[0].sound_titles.add(songtitle);
-    await SoundModel.addvideo(_songs[0].sound_ids, _songs[0].sound_titles);
-  }}
+    _songs.add(SoundModel(sound_id: songid, sound_title: songtitle));
+    await SoundModel.addvideo(songid, songtitle);
+  }
 
   Future<void> deletesong(String id) async {
-    await _songs[0].removevideo(id);
+    _songs.removeWhere((item) => item.sound_id == id);
+    await SoundModel.removevideo(id);
+  }
+
+  void setDuration(int index, Duration duration) {
+    _songs[index].duration = duration;
+  }
+
+  void setPosition(int index, Duration position) {
+    _songs[index].position = position;
+  }
+
+  String formatduration(Duration duration) {
+    final minutes = duration.inMinutes.remainder(60);
+    final seconds = duration.inSeconds.remainder(60);
+    return "${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}";
   }
 }
