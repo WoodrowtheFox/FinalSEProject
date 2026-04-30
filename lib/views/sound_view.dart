@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
-import 'package:finaleproject/presenter/sound_presenter.dart';
+import 'package:finaleproject/presenters/sound_presenter.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';

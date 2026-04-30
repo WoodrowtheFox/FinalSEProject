@@ -1,10 +1,10 @@
 import 'package:finaleproject/views/profile_screen.dart';
 import 'package:flutter/material.dart';
-import '../presenter/auth_presenter.dart';
+import '../presenters/auth_presenter.dart';
 import 'signup_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import '../presenter/profile_presenter.dart';
+import '../presenters/profile_presenter.dart';
 import 'package:finaleproject/views/guest_profile.dart';
 
 

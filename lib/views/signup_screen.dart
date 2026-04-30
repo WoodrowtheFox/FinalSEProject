@@ -1,8 +1,8 @@
 import 'package:finaleproject/views/profile_screen.dart';
 import 'package:flutter/material.dart';
-import '../presenter/auth_presenter.dart';
+import '../presenters/auth_presenter.dart';
 import 'login_screen.dart';
-import '../presenter/profile_presenter.dart';
+import '../presenters/profile_presenter.dart';
 import 'package:flutter_dropdown_alert/alert_controller.dart';
 import 'package:flutter_dropdown_alert/model/data_alert.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../presenter/auth_presenter.dart';
-import '../presenter/profile_presenter.dart';
+import '../presenters/auth_presenter.dart';
+import '../presenters/profile_presenter.dart';
 import 'login_screen.dart';
 import 'package:flutter/src/painting/image_provider.dart';
 import 'package:flutter_dropdown_alert/alert_controller.dart';

@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:finaleproject/presenter/video_presenter.dart';
+import 'package:finaleproject/presenters/video_presenter.dart';
 import 'package:flutter/services.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
