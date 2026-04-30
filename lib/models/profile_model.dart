@@ -17,22 +17,21 @@ class ProfileModel {
   static final _firestore = FirebaseFirestore.instance;
   static final _auth = FirebaseAuth.instance;
   
-  static Future<List<ProfileModel>> fetchUserData() async {
+  static Future<ProfileModel> fetchUserData() async {
     final userID = _auth.currentUser?.uid;
-    if(userID == null) return [];
+    if(userID == null) return ProfileModel();
 
     final doc = await _firestore.collection('profile').doc(userID).get();
 
   if (doc.exists) {
     final data = doc.data()!;
-    return [
+    return 
       ProfileModel(
         name: data['name'] ?? '',
         url: data['url'] ?? '',
-      )
-    ];
+      );
   }
-  return [];
+  return ProfileModel();
 }
 
   static Future<void> updateimageurl(String url) async{
