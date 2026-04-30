@@ -13,15 +13,51 @@ class SoftwareJobsListView extends StatefulWidget {
 class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements JobsView {
   late SoftwareSalariesPresenter presenter;
   List<JobRow> rows = [];
+  List<JobRow> _filteredRows = [];         // holds the filtered results
   bool loading = false;
   String? error;
   bool _isFilled = false;
+  bool _isSearching = false;               // toggles the search bar
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    presenter = SoftwareSalariesPresenter(this); // inject this view into presenter
+    presenter = SoftwareSalariesPresenter(this);
     presenter.loadData();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  // Filters _filteredRows by matching the query against 'Job Title'
+  void _onSearchChanged(String query) {
+    setState(() {
+      if (query.isEmpty) {
+        _filteredRows = List.from(rows);
+      } else {
+        _filteredRows = rows
+            .where((row) => row
+                .getValue('Job Title')
+                .toLowerCase()
+                .contains(query.toLowerCase()))
+            .toList();
+      }
+    });
+  }
+
+  // Toggles the search bar open/closed and resets state on close
+  void _toggleSearch() {
+    setState(() {
+      _isSearching = !_isSearching;
+      if (!_isSearching) {
+        _searchController.clear();
+        _filteredRows = List.from(rows);
+      }
+    });
   }
 
   // --- JobsView contract methods ---
@@ -33,7 +69,10 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
   void hideLoading() => setState(() => loading = false);
 
   @override
-  void showRows(List<JobRow> newRows) => setState(() => rows = newRows);
+  void showRows(List<JobRow> newRows) => setState(() {
+        rows = newRows;
+        _filteredRows = List.from(newRows); // keep in sync on load
+      });
 
   @override
   void showError(String message) => setState(() => error = message);
@@ -43,7 +82,25 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Software Engineering Salaries')),
+      appBar: AppBar(
+        title: _isSearching
+            ? TextField(
+                controller: _searchController,
+                autofocus: true,
+                decoration: const InputDecoration(
+                  hintText: 'Search by job title...',
+                  border: InputBorder.none,
+                ),
+                onChanged: _onSearchChanged,
+              )
+            : const Text("Software Salaries"),
+        actions: [
+          IconButton(
+            icon: Icon(_isSearching ? Icons.close : Icons.search),
+            onPressed: _toggleSearch,
+          ),
+        ],
+      ),
       body: _buildBody(),
     );
   }
@@ -51,12 +108,12 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
   Widget _buildBody() {
     if (loading) return const Center(child: CircularProgressIndicator());
     if (error != null) return Center(child: Text('Error: $error'));
-    if (rows.isEmpty) return const Center(child: Text('No data found'));
+    if (_filteredRows.isEmpty) return const Center(child: Text('No data found'));
 
     return ListView.builder(
-      itemCount: rows.length,
+      itemCount: _filteredRows.length,
       itemBuilder: (context, index) {
-        final row = rows[index];
+        final row = _filteredRows[index];
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: ElevatedButton(
@@ -64,8 +121,8 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
-            ),  
-          onPressed: () => presenter.onRowTapped(row, context),
+            ),
+            onPressed: () => presenter.onRowTapped(row, context),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -76,15 +133,16 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
                       _isFilled = !_isFilled;
                     });
                     presenter.onIconTapped(row, context);
-                  }, // your icon action
-                    child: Icon(
-                      _isFilled ? Icons.bookmark : Icons.bookmark_border,
+                  },
+                  child: Icon(
+                    _isFilled ? Icons.bookmark : Icons.bookmark_border,
                     size: 16,
                     color: _isFilled ? Colors.blue : null,
-                    ),
+                  ),
                 ),
               ],
             ),
+            onLongPress: () => presenter.onRowLongPressed(row, context),
           ),
         );
       },

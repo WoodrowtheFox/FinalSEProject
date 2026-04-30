@@ -42,6 +42,10 @@ class SoftwareSalariesPresenter implements JobsPresenter {
     );
   }
 
+  void onRowLongPressed(JobRow row, BuildContext context) {
+    // Handle long press on a row
+  }
+
   void onIconTapped(JobRow row, BuildContext context) {
     favorites.add(row);
   }
