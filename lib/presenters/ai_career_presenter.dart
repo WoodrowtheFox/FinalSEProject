@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+import '../models/softwareSalaries_row.dart';
+import '../views/softwareSalaries_viewContract.dart';
+import '../models/csvReader.dart';
+import '../views/software_salaries_detail_view.dart';
+
+class AiCareerPresenter implements JobsPresenter {
+  final JobsView view;
+
+  static const path = CSVReader.jobsDataset;
+
+  AiCareerPresenter(this.view);
+
+  @override
+  Future<void> loadData() async {
+    view.showLoading();
+    try {
+      final allRows = await CSVReader.readCSV(path);
+      final keys = allRows.first.map((e) => e.toString()).toList();
+
+      final rows = allRows.sublist(1).map((row) {
+        return JobRow(Map.fromIterables(keys, row));
+      }).toList();
+
+      view.showRows(rows);
+    } catch (e) {
+      view.showError(e.toString());
+    } finally {
+      view.hideLoading();
+    }
+  }
+
+  @override
+  void onRowTapped(JobRow row, BuildContext context) {
+    // Navigate to the detail view, passing the row
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => JobDetailView(row: row)),
+    );
+  }
+
+}
