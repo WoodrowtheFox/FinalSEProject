@@ -26,8 +26,23 @@ class MainScreen extends State<HomeScreen>{
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text('Job App!!'),
+        title: _selectedIndex == 0 ? 
+          Text('Home', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),) : 
+          Text('Dif. Screen '),
+        leading: IconButton(
+          icon: Icon(Icons.settings),
+          onPressed: () => _onNavButtonTapped(1)
+        ),
+        //homescreen button on the right
+        actions: [
+          IconButton(
+            icon: Icon(Icons.home),
+            onPressed: () => _onNavButtonTapped(0)
+          )
+        ]
       ),
+
+
       //Put your screens in here, and the button should link to the index of the screen in the list 
       body: IndexedStack(
         index: _selectedIndex,
@@ -49,44 +64,97 @@ class MainScreen extends State<HomeScreen>{
         _selectedIndex = index;
       });
   }
+
   //This is what will build the homescreen so that it can be used in the indexed stack
   Widget _buildHomeScreen(){
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: ListView(
-        children: [
-          FloatingActionButton(
-            heroTag: 'Gree_tag',
-            onPressed: () => _onNavButtonTapped(0),
-            backgroundColor: Theme.of(context).colorScheme.primary,
-            child: Text('Green Button')
+    return Column(
+      children: [
+        Row(         
+          spacing: 10, 
+          mainAxisSize: MainAxisSize.max,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: 315,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children:[
+                  Ink(
+                    height: 150,
+                    width: 150,
+                    decoration: const BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage('.../assets/graph.png'),
+                        fit: BoxFit.cover,
+                        )
+                    ),
+                    child: InkWell(
+                      onTap: () {},
+                      child: Text("Hi")
+                    )
+                  ),
+                  Text("secondary button here")
+                ]
+              )
             ),
-            FloatingActionButton(
-            heroTag: 'Home_profile',
-            onPressed: () => _onNavButtonTapped(1),
-            backgroundColor: Theme.of(context).colorScheme.primary,
-            child: Text('Profile Screen')
+            SizedBox(height: 315, child: VerticalDivider(color: Theme.of(context).colorScheme.primary, width: 0, thickness: 2,)),
+            SizedBox(
+              height: 315,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children:[
+                  Text("main button will be here"),
+                  Text("secondary button here")
+                ]
+              )
             ),
-            FloatingActionButton(
-              heroTag: 'Home_sound',
-            onPressed: () => _onNavButtonTapped(2),
-            backgroundColor: Theme.of(context).colorScheme.primary,
-            child: Text('Sound View')
-            ),
-            FloatingActionButton(
-            heroTag: 'Home_video',
-            onPressed: () => _onNavButtonTapped(3),
-            backgroundColor: Theme.of(context).colorScheme.primary,
-            child: Text('Video Screen')
-            ),
-            FloatingActionButton(
-            heroTag: 'Home_software_salaries',
-            onPressed: () => _onNavButtonTapped(4),
-            backgroundColor: Theme.of(context).colorScheme.primary,
-            child: Text('Software Salaries')
-            ),
-        ],
-      ),
+          ]
+        ),
+        Divider(color: Theme.of(context).colorScheme.primary, height: 0, thickness: 2),
+        SizedBox(height: 25),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 25),
+          child: ElevatedButton.icon(
+            onPressed: () => _onNavButtonTapped(3), 
+            icon: Icon(Icons.play_arrow, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Videos', style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.onPrimary)),
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              minimumSize: Size(double.infinity, 50)
+            )
+          )
+        ),
+        SizedBox(height: 25),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 25),
+          child: ElevatedButton.icon(
+            onPressed: () => _onNavButtonTapped(2), 
+            icon: Icon(Icons.music_note, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Prep-Music', style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.onPrimary)),
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              minimumSize: Size(double.infinity, 50)
+            )
+          )
+        ),
+        SizedBox(height: 25),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 25),
+          child: ElevatedButton.icon(
+            onPressed: () => _onNavButtonTapped(0), 
+            icon: Icon(Icons.book, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Career Goals', style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.onPrimary)),
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              minimumSize: Size(double.infinity, 50)
+            )
+          )
+        ),
+      ],
     );
   }
+
 }
