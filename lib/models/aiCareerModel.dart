@@ -11,4 +11,12 @@ class AICareers {
     required this.salary,
   });
 
+  factory AICareers.fromCSV(List<dynamic> row){
+    return AICareers(
+      jobTitle: row[0].toString(),
+      experience: row[2].toString(),
+      education: row[3].toString(),
+      salary: double.parse(row[5].toString())
+    );
+  }
 }
