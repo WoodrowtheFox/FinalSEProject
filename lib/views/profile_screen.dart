@@ -49,12 +49,10 @@ class _ProfileScreenState extends State<ProfileScreen>{
     } finally {
       if (mounted) {
         setState(() {
-          if(_profilePresenter.profile.isNotEmpty){
-            url = _profilePresenter.profile[0].url;
+            url = _profilePresenter.profile.url;
             _isLoading = false;
-            name_var = _profilePresenter.profile[0].name;
+            name_var = _profilePresenter.profile.name;
             name.text = name_var;
-          }
         });
       }
     }

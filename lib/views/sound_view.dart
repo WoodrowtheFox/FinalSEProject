@@ -16,20 +16,21 @@ final SoundPresenter soundPresenter = SoundPresenter();
 
 class _Sound extends State<SoundView> {
 
-  AudioPlayer sound_player = AudioPlayer();
-
   bool _isLoading = true;
 
   final soundurl = TextEditingController();
   final soundtitle = TextEditingController();
 
+  List<StreamSubscription> players = [];
+
   String? url;
   String? title;
+  SoundModel? deleteid;
 
   int temp = 0;
   List<int> min = List.generate(600, (index) => index + 1);
 
-  void playsound(){
+  void playsound(AudioPlayer sound_player){
     if(sound_player.playing){
       sound_player.pause();
     }
@@ -38,7 +39,7 @@ class _Sound extends State<SoundView> {
     }
   }
 
-  void handlesoundseek(double time){
+  void handlesoundseek(double time, AudioPlayer sound_player){
     sound_player.seek(Duration(seconds: time.toInt()));
   }
 
@@ -59,12 +60,20 @@ class _Sound extends State<SoundView> {
     try {
       await soundPresenter.loadsongs();
 
+      for (var i in players){
+        await i.cancel();
+      }
+
+      players.clear();
+
       for(SoundModel i in soundPresenter.song){
-        i.soundplayer.positionStream.listen((p){setState(() => i.position = p);});
+        i.soundplayer.setUrl(i.sound_id);
 
-        i.soundplayer.durationStream.listen((d){setState(() => i.duration = d!);});
+        players.add(i.soundplayer.positionStream.listen((p){setState(() => i.position = p);}));
 
-        i.soundplayer.playerStateStream.listen((state){
+        players.add(i.soundplayer.durationStream.listen((d){setState(() => i.duration = d!);}));
+
+        players.add(i.soundplayer.playerStateStream.listen((state){
         if(state.processingState == ProcessingState.completed){
           setState(() {
             i.position = Duration.zero;
@@ -72,7 +81,7 @@ class _Sound extends State<SoundView> {
           i.soundplayer.pause();
           i.soundplayer.seek(i.position);
         }
-      });
+      }));
     }}
      catch (e) {} 
      finally {
@@ -143,7 +152,64 @@ class _Sound extends State<SoundView> {
   }
 
   void removesound() {
-
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+        return AlertDialog(
+          title: const Text('Remove a Sound'),
+          content: SizedBox(
+            height: 300,
+            width: 75, 
+            child: ListView(
+            children: <Widget>[
+              SizedBox(
+                height: 30,
+                width: 75,
+                child : DropdownButton<SoundModel>(
+                hint: const Text(
+                  'Which Sound do you want to Remove?',
+                  ),
+                  isDense: true,
+                  isExpanded: true,
+                  value: deleteid,
+                  onChanged: (value){
+                    setDialogState(() {
+                      deleteid = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<SoundModel>(
+                      value: null,
+                      child: Text('Please select the video title'),
+                    ),
+                    ...soundPresenter.song.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.sound_title)),
+                    ),
+                  ],
+                ),),
+              TextButton(
+              onPressed: () async{
+                  await soundPresenter.deletesong(deleteid ?? SoundModel(sound_id: "", sound_title: ""));
+                  await loadsound();
+                  setState((){});
+                  deleteid = null;
+                  Navigator.pop(context);
+              },
+              child: const Text('Delete Video'),
+            ),
+            TextButton(
+              onPressed: () {Navigator.pop(context);},
+              child: const Text('Cancel'),
+            ),
+            ],
+          ),
+        ),
+        );
+      },
+    );
+  });
   }
 
   void handletimer() {
@@ -213,7 +279,6 @@ class _Sound extends State<SoundView> {
         separatorBuilder: (context, index) => const SizedBox(height: 30),
         itemCount: sounds.length,
         itemBuilder: (context, index){
-          sound_player = sounds[index].soundplayer;
           return SizedBox(
             height: 200,
             child: ListView(
@@ -224,10 +289,10 @@ class _Sound extends State<SoundView> {
                 min: 0.0,
                 max: sounds[index].duration.inSeconds.toDouble(),
                 value: sounds[index].position.inSeconds.toDouble(), 
-                onChanged:  handlesoundseek),
+                onChanged: (value) => handlesoundseek(value, sounds[index].soundplayer)),
                 Text(soundPresenter.formatduration(sounds[index].duration)),
                 IconButton(
-                onPressed: playsound, icon: Icon(sounds[index].soundplayer.playing ? Icons.pause : Icons.play_arrow)),],
+                onPressed: () => playsound(sounds[index].soundplayer), icon: Icon(sounds[index].soundplayer.playing ? Icons.pause : Icons.play_arrow)),],
               ),
           );        
         },

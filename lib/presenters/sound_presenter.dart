@@ -11,6 +11,7 @@ class SoundPresenter {
 
     //For videos that should in all Users videos
     if(song.isEmpty){
+      await SoundModel.addvideo('https://sound-effects-media.bbcrewind.co.uk/mp3/NHU05080067.mp3', 'Ocean Waves');
       song.add(SoundModel(sound_id: 'https://sound-effects-media.bbcrewind.co.uk/mp3/NHU05080067.mp3', sound_title: 'Ocean Waves'));
     }
     _songs
@@ -23,9 +24,9 @@ class SoundPresenter {
     await SoundModel.addvideo(songid, songtitle);
   }
 
-  Future<void> deletesong(String id) async {
-    _songs.removeWhere((item) => item.sound_id == id);
-    await SoundModel.removevideo(id);
+  Future<void> deletesong(SoundModel id) async {
+    _songs.removeWhere((item) => item.sound_id == id.sound_id);
+    await SoundModel.removevideo(id.sound_id);
   }
 
   void setDuration(int index, Duration duration) {
