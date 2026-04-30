@@ -1,5 +1,7 @@
+import 'package:finaleproject/views/profile_screen.dart';
+import 'package:finaleproject/views/sound_view.dart';
+import 'package:finaleproject/views/video_view.dart';
 import 'package:flutter/material.dart';
-
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -29,7 +31,10 @@ class MainScreen extends State<HomeScreen>{
       body: IndexedStack(
         index: _selectedIndex,
         children: [
-          _buildHomeScreen()
+          _buildHomeScreen(),
+          ProfileScreen(),
+          SoundView(),
+          VideoView(),
         ],
       )
     );
@@ -49,10 +54,29 @@ class MainScreen extends State<HomeScreen>{
       child: ListView(
         children: [
           FloatingActionButton(
+            heroTag: 'Gree_tag',
             onPressed: () => _onNavButtonTapped(0),
             backgroundColor: Theme.of(context).colorScheme.primary,
             child: Text('Green Button')
-            )
+            ),
+            FloatingActionButton(
+            heroTag: 'Home_profile',
+            onPressed: () => _onNavButtonTapped(1),
+            backgroundColor: Theme.of(context).colorScheme.primary,
+            child: Text('Profile Screen')
+            ),
+            FloatingActionButton(
+              heroTag: 'Home_sound',
+            onPressed: () => _onNavButtonTapped(2),
+            backgroundColor: Theme.of(context).colorScheme.primary,
+            child: Text('Sound View')
+            ),
+            FloatingActionButton(
+            heroTag: 'Home_video',
+            onPressed: () => _onNavButtonTapped(3),
+            backgroundColor: Theme.of(context).colorScheme.primary,
+            child: Text('Video Screen')
+            ),
         ],
       ),
     );
