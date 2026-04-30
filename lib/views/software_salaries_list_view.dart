@@ -16,7 +16,7 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
   List<JobRow> _filteredRows = [];         // holds the filtered results
   bool loading = false;
   String? error;
-  bool _isFilled = false;
+  final Set<String> _bookmarked = {};
   bool _isSearching = false;               // toggles the search bar
   final TextEditingController _searchController = TextEditingController();
 
@@ -121,12 +121,22 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
+              fixedSize: const Size(double.infinity, 80),
+              textStyle: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             onPressed: () => presenter.onRowTapped(row, context),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(row.getValue('Job Title')),
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Text(row.getValue('Job Title')),
+                  ),
+                ),
                 GestureDetector(
                   onTap: () {
                     setState(() {
@@ -136,7 +146,7 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
                   },
                   child: Icon(
                     _isFilled ? Icons.bookmark : Icons.bookmark_border,
-                    size: 16,
+                    size: 24,
                     color: _isFilled ? Colors.blue : null,
                   ),
                 ),
