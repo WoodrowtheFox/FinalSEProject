@@ -23,6 +23,7 @@ class JobApp extends StatelessWidget {
       //definitions of dark theme stuff
       darkTheme: ThemeData(
         colorScheme: ColorScheme.dark().copyWith(
+          surface: Color(0xFF1C1C1C),
           primary: Color(0xFF125D0D),
         ),
       ),

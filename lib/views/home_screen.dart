@@ -62,16 +62,31 @@ class MainScreen extends State<HomeScreen>{
   Widget _buildHomeScreen(){
     return Column(
       children: [
-        Row(          
-          mainAxisSize: MainAxisSize.min,
+        Row(         
+          spacing: 10, 
+          mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
               height: 315,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children:[
+                  Text("main button will be here"),
+                  Text("secondary button here")
+                ]
+              )
             ),
             SizedBox(height: 315, child: VerticalDivider(color: Theme.of(context).colorScheme.primary, width: 0, thickness: 2,)),
             SizedBox(
               height: 315,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children:[
+                  Text("main button will be here"),
+                  Text("secondary button here")
+                ]
+              )
             ),
           ]
         ),
