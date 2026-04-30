@@ -2,13 +2,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class VideoModel {
-  List<String> video_ids;
-  List<String> video_titles;
+  String video_id;
+  String video_title;
   String? userID;
 
   VideoModel({
-    required this.video_ids,
-    required this.video_titles,
+    required this.video_id,
+    required this.video_title,
     this.userID,
   });
 
@@ -27,37 +27,35 @@ class VideoModel {
     return snapshot.docs.map((doc) {
       final data = doc.data();
       return VideoModel(
-        video_ids: List<String>.from(data['video_ids'] ?? []),
-        video_titles: List<String>.from(data['video_titles'] ?? []),
+        video_id: data['video_id'] ?? '',
+        video_title: data['video_title'] ?? '',
         userID: data['userID'] ?? '',
       );
     }).toList();
   }
 
-  static Future<void> addvideo(List<String> video_ids, List<String> video_titles) async {
+  static Future<void> addvideo(String video_id, String video_title) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
     
     await _firestore.collection('youtube_ids').doc(userId).set({
       'userID' : userId,
-      'video_ids' : video_ids,
-      'video_titles' : video_titles,
+      'video_id' : video_id,
+      'video_title' : video_title,
     });
   }
-  Future<void> removevideo(String id) async {
+  static Future<void> removevideo(String id) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
-    int index = video_titles.indexOf(id);
-    
-    if(index > -1){
-      video_ids.removeAt(index);
-      video_titles.removeAt(index);
+
+    var result = await _firestore
+    .collection('youtube_ids')
+    .where('video_id', isEqualTo: id)
+    .limit(1)
+    .get();
+
+    for (var doc in result.docs) {
+      await doc.reference.delete();
     }
-  
-    await _firestore.collection('youtube_ids').doc(userId).set({
-      'userID' : userId,
-      'video_ids' : video_ids,
-      'video_titles' : video_titles,
-    });
   }
 }
