@@ -18,6 +18,7 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
   String? error;
   final Set<JobRow> _bookmarked = {};
   bool _isSearching = false;               // toggles the search bar
+  bool _showingBookmarked = false;
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -31,6 +32,17 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _toggleBookmarked() {
+    setState(() {
+      _showingBookmarked = !_showingBookmarked;
+      if (_showingBookmarked) {
+        _filteredRows = rows.where((row) => _bookmarked.contains(row)).toList();
+      } else {
+        _filteredRows = List.from(rows);
+      }
+    });
   }
 
   // Filters _filteredRows by matching the query against 'Job Title'
@@ -95,6 +107,10 @@ class _SoftwareJobsListViewState extends State<SoftwareJobsListView> implements 
               )
             : const Text("Software Salaries"),
         actions: [
+          IconButton(
+            onPressed: _toggleBookmarked, 
+            icon: Icon(Icons.bookmark_border)
+            ),
           IconButton(
             icon: Icon(_isSearching ? Icons.close : Icons.search),
             onPressed: _toggleSearch,
