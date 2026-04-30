@@ -57,19 +57,69 @@ class MainScreen extends State<HomeScreen>{
         _selectedIndex = index;
       });
   }
+
   //This is what will build the homescreen so that it can be used in the indexed stack
   Widget _buildHomeScreen(){
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: ListView(
-        children: [
-          FloatingActionButton(
-            onPressed: () => _onNavButtonTapped(0),
-            backgroundColor: Theme.of(context).colorScheme.primary,
-            child: Text('Green Button')
+    return Column(
+      children: [
+        Row(          
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: 315,
+            ),
+            SizedBox(height: 315, child: VerticalDivider(color: Theme.of(context).colorScheme.primary, width: 0, thickness: 2,)),
+            SizedBox(
+              height: 315,
+            ),
+          ]
+        ),
+        Divider(color: Theme.of(context).colorScheme.primary, height: 0, thickness: 2),
+        SizedBox(height: 25),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 25),
+          child: ElevatedButton.icon(
+            onPressed: () => _onNavButtonTapped(0), 
+            icon: Icon(Icons.play_arrow, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Videos', style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.onPrimary)),
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              minimumSize: Size(double.infinity, 50)
             )
-        ],
-      ),
+          )
+        ),
+        SizedBox(height: 25),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 25),
+          child: ElevatedButton.icon(
+            onPressed: () => _onNavButtonTapped(0), 
+            icon: Icon(Icons.music_note, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Prep-Music', style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.onPrimary)),
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              minimumSize: Size(double.infinity, 50)
+            )
+          )
+        ),
+        SizedBox(height: 25),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 25),
+          child: ElevatedButton.icon(
+            onPressed: () => _onNavButtonTapped(0), 
+            icon: Icon(Icons.book, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Career Goals', style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.onPrimary)),
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              minimumSize: Size(double.infinity, 50)
+            )
+          )
+        ),
+      ],
     );
   }
+
 }

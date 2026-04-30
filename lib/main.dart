@@ -17,6 +17,7 @@ class JobApp extends StatelessWidget {
         colorScheme: ColorScheme.light().copyWith(
           surface: Color(0xFFFFFDD0),
           primary: Color(0xFF125D0D),
+          onPrimary: Colors.white,
         ),
       ),
       //definitions of dark theme stuff
