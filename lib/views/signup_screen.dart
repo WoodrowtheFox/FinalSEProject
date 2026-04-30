@@ -1,10 +1,8 @@
-import 'package:finaleproject/views/profile_screen.dart';
+import 'package:finaleproject/views/home_screen.dart';
 import 'package:flutter/material.dart';
 import '../presenters/auth_presenter.dart';
 import 'login_screen.dart';
 import '../presenters/profile_presenter.dart';
-import 'package:flutter_dropdown_alert/alert_controller.dart';
-import 'package:flutter_dropdown_alert/model/data_alert.dart';
 
 class SignupScreen extends StatefulWidget{
   const SignupScreen({super.key});
@@ -36,10 +34,9 @@ class _SignupScreenState extends State<SignupScreen> {
       setState(() => _errorMessage = error);
     } else{
       await _profilepresenter.addProfile(' ', );
-      AlertController.show("Points Notification", "You got 50 points!", TypeAlert.success);
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (_) => ProfileScreen()));
+        MaterialPageRoute(builder: (_) => HomeScreen()));
     }
   }
   @override
@@ -51,7 +48,7 @@ class _SignupScreenState extends State<SignupScreen> {
     ),
     body: Padding(
       padding: const EdgeInsets.all(16.0),
-      child: Column(
+      child: ListView(
         children: [
           if(_errorMessage != null)
             Text(_errorMessage!, style: TextStyle(color: Theme.of(context).colorScheme.primary)),

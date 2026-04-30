@@ -3,8 +3,6 @@ import '../presenters/auth_presenter.dart';
 import '../presenters/profile_presenter.dart';
 import 'login_screen.dart';
 import 'package:flutter/src/painting/image_provider.dart';
-import 'package:flutter_dropdown_alert/alert_controller.dart';
-import 'package:flutter_dropdown_alert/model/data_alert.dart';
 
 final AuthPresenter _presenter = AuthPresenter();
 final ProfilePresenter _profilePresenter = ProfilePresenter();
@@ -51,10 +49,12 @@ class _ProfileScreenState extends State<ProfileScreen>{
     } finally {
       if (mounted) {
         setState(() {
-          url = _profilePresenter.profile[0].url;
-          _isLoading = false;
-          name_var = _profilePresenter.profile[0].name;
-          name.text = name_var;
+          if(_profilePresenter.profile.isNotEmpty){
+            url = _profilePresenter.profile[0].url;
+            _isLoading = false;
+            name_var = _profilePresenter.profile[0].name;
+            name.text = name_var;
+          }
         });
       }
     }

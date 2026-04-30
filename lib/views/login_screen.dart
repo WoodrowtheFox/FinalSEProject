@@ -1,3 +1,4 @@
+import 'package:finaleproject/views/home_screen.dart';
 import 'package:finaleproject/views/profile_screen.dart';
 import 'package:flutter/material.dart';
 import '../presenters/auth_presenter.dart';
@@ -48,7 +49,7 @@ class _LoginScreenState extends State<LoginScreen>{
       if (mounted) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const ProfileScreen()), 
+        MaterialPageRoute(builder: (_) => const HomeScreen()), 
         );
     }}
   }
@@ -108,7 +109,7 @@ class _LoginScreenState extends State<LoginScreen>{
         ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
+        child: ListView(
           children: [
             if(_errorMessage != null)
               Text(_errorMessage!, style: TextStyle(color: Theme.of(context).colorScheme.primary)),
