@@ -77,7 +77,20 @@ class MainScreen extends State<HomeScreen>{
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children:[
-                  Text("main button will be here"),
+                  Ink(
+                    height: 150,
+                    width: 150,
+                    decoration: const BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage('.../assets/graph.png'),
+                        fit: BoxFit.cover,
+                        )
+                    ),
+                    child: InkWell(
+                      onTap: () {},
+                      child: Text("Hi")
+                    )
+                  ),
                   Text("secondary button here")
                 ]
               )
