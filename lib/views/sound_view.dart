@@ -123,7 +123,7 @@ class _Sound extends State<SoundView> {
                   autofocus:  true,
                   decoration: 
                   const InputDecoration(
-                    hintText: 'Please Enter the Song URL',
+                    hintText: 'Please Enter the Song Name',
                     contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
                   ),
                   onChanged: (value){

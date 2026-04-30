@@ -6,7 +6,6 @@ import 'signup_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../presenters/profile_presenter.dart';
-import 'package:finaleproject/views/guest_profile.dart';
 
 
 class LoginScreen extends StatefulWidget{
@@ -67,7 +66,7 @@ class _LoginScreenState extends State<LoginScreen>{
       if (mounted) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const GuestProfile()), 
+        MaterialPageRoute(builder: (_) => const HomeScreen()), 
         );
     }}
   }
