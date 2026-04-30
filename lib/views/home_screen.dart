@@ -30,7 +30,7 @@ class MainScreen extends State<HomeScreen>{
           Text('Dif. Screen '),
         leading: IconButton(
           icon: Icon(Icons.settings),
-          onPressed: () => _onNavButtonTapped(0)
+          onPressed: () => _onNavButtonTapped(1)
         ),
         //homescreen button on the right
         actions: [

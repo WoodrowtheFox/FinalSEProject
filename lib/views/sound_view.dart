@@ -283,6 +283,7 @@ class _Sound extends State<SoundView> {
             height: 200,
             child: ListView(
               children: [
+                Divider(color: Theme.of(context).colorScheme.primary, height: 2, thickness: 2),
                 Text(sounds[index].sound_title),
                 Text(soundPresenter.formatduration(sounds[index].position)),
                 Slider(
@@ -292,7 +293,8 @@ class _Sound extends State<SoundView> {
                 onChanged: (value) => handlesoundseek(value, sounds[index].soundplayer)),
                 Text(soundPresenter.formatduration(sounds[index].duration)),
                 IconButton(
-                onPressed: () => playsound(sounds[index].soundplayer), icon: Icon(sounds[index].soundplayer.playing ? Icons.pause : Icons.play_arrow)),],
+                onPressed: () => playsound(sounds[index].soundplayer), icon: Icon(sounds[index].soundplayer.playing ? Icons.pause : Icons.play_arrow)),
+                Divider(color: Theme.of(context).colorScheme.primary, height: 2, thickness: 2),],
               ),
           );        
         },
