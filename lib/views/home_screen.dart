@@ -1,6 +1,7 @@
 import 'package:finaleproject/views/profile_screen.dart';
 import 'package:finaleproject/views/sound_view.dart';
 import 'package:finaleproject/views/video_view.dart';
+import 'package:finaleproject/views/software_salaries_list_view.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget{
@@ -50,6 +51,7 @@ class MainScreen extends State<HomeScreen>{
           ProfileScreen(),
           SoundView(),
           VideoView(),
+          SoftwareJobsListView(),
         ],
       )
     );
