@@ -41,4 +41,5 @@ flutter:
   assets:
     - assets/Fixed Future of Jobs AI Dataset.csv
     - assets/Fixed Software Engineer Salaries.csv
-    - assets/graph.png
+    - assets/Software.png
+    - assets/AI.png
