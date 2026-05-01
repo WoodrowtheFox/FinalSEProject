@@ -30,7 +30,7 @@ class MainScreen extends State<HomeScreen>{
           Text('Dif. Screen '),
         leading: IconButton(
           icon: Icon(Icons.settings),
-          onPressed: () => _onNavButtonTapped(0)
+          onPressed: () => _onNavButtonTapped(1)
         ),
         //homescreen button on the right
         actions: [
@@ -68,7 +68,7 @@ class MainScreen extends State<HomeScreen>{
     return Column(
       children: [
         Row(         
-          spacing: 10, 
+          spacing: 25, 
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -82,13 +82,15 @@ class MainScreen extends State<HomeScreen>{
                     width: 150,
                     decoration: const BoxDecoration(
                       image: DecorationImage(
-                        image: AssetImage('.../assets/graph.png'),
+                        image: AssetImage('assets/graph.png'),
                         fit: BoxFit.cover,
                         )
                     ),
                     child: InkWell(
                       onTap: () {},
-                      child: Text("Hi")
+                      child: Center(
+                        child: Text('Hi')
+                      )
                     )
                   ),
                   Text("secondary button here")
