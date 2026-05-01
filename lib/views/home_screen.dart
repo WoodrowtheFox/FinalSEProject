@@ -25,6 +25,7 @@ class MainScreen extends State<HomeScreen>{
   Widget build(BuildContext context){
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.secondary,
         centerTitle: true,
         title: _selectedIndex == 0 ? 
           Text('Home', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),) : 

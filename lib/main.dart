@@ -22,6 +22,7 @@ class JobApp extends StatelessWidget {
         colorScheme: ColorScheme.light().copyWith(
           surface: Color(0xFFFFFDD0),
           primary: Color(0xFF125D0D),
+          secondary: Color(0xFFE6E4BB),
           onPrimary: Colors.white,
         ),
       ),
