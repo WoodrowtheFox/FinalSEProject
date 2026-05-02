@@ -127,7 +127,7 @@ class MainScreen extends State<HomeScreen>{
                                     color: Theme.of(context).colorScheme.primary.withValues(alpha: .67),
                                     borderRadius: BorderRadius.only(bottomLeft: Radius.circular(4), bottomRight: Radius.circular(4))
                                   ),
-                                  child: Text("See Jobs", textAlign: TextAlign.center,)
+                                  child: Text("See Jobs", textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.onPrimary))
                                 )
                               )
                             ]
@@ -171,7 +171,7 @@ class MainScreen extends State<HomeScreen>{
                           )
                         ),
                         child: InkWell(
-                          onTap: () => _onNavButtonTapped(4),
+                          onTap: () {},
                           child: Stack(
                             children: [
                               Positioned(
@@ -183,7 +183,7 @@ class MainScreen extends State<HomeScreen>{
                                     color: Theme.of(context).colorScheme.primary.withValues(alpha: .67),
                                     borderRadius: BorderRadius.only(bottomLeft: Radius.circular(4), bottomRight: Radius.circular(4))
                                   ),
-                                  child: Text("See Jobs", textAlign: TextAlign.center,)
+                                  child: Text("See Jobs", textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.onPrimary))
                                 )
                               )
                             ]

@@ -35,7 +35,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
   String url = '';
 
   bool Notification = false;
-  bool lightmode = false;
+  bool isDark = false;
 
   @override
   void initState(){
@@ -201,10 +201,10 @@ class _ProfileScreenState extends State<ProfileScreen>{
           Center(child: Text('Enable Notifications')),
           const SizedBox(height: 15),
           Switch(
-            value: lightmode, 
+            value: isDark, 
             onChanged: (bool value) {setState(() {
-              lightmode = value;
-              handlelightmode(lightmode);
+              isDark = value;
+              handlelightmode(isDark);
             });}, 
             activeThumbColor: Theme.of(context).colorScheme.primary,),
           Center(child: Text('Enable Dark Mode')),

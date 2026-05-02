@@ -1,3 +1,7 @@
+
+import 'package:finaleproject/views/theme_state.dart';
+import 'package:flutter/material.dart';
+
 import '../models/profile_model.dart';
 
 class ProfilePresenter {
@@ -32,8 +36,9 @@ class ProfilePresenter {
     _profile.Notification = Notification;
   }
 
-  Future<void> togglelightmode(bool lightmode) async {
-      ProfileModel.togglelightmode(lightmode);
-    _profile.lightmode = lightmode;
+  Future<void> togglelightmode(bool isDark) async {
+      ProfileModel.togglelightmode(isDark);
+    themeNotifier.value = isDark ? ThemeMode.dark : ThemeMode.light;
+    _profile.lightmode = isDark;
   }
 }
