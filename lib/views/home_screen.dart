@@ -75,6 +75,7 @@ class MainScreen extends State<HomeScreen>{
       context: context,
       builder: (context) {
         return AlertDialog(
+          backgroundColor: Theme.of(context).colorScheme.surface,
           title: Text('IP information'),
           content: Text('- Software jobs dataset: Software Engineering Jobs & Salaries 2024 - Emre Öksüz\n' + 
                         '- AI job info dataset: 🤖 AI Job Impact & Salary Dataset (2015–2035) - Shreyash Gade\n' +
