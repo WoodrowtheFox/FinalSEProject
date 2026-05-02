@@ -12,8 +12,15 @@ class VideoPresenter {
 
     //For videos that should in all Users videos
     if(videos.isEmpty){
-      videos.add(VideoModel(video_ids: ['https://www.youtube.com/watch?v=U0YdO6zGSHk', 'https://www.youtube.com/watch?v=ERJh8mZR5Rs', 'https://www.youtube.com/watch?v=rw4s4M3hFfs'], video_titles: ['Top 10 Most Common Job Interview Questions ANSWERED',
-      'The Top Paying Tech Companies', 'Google Coding Interview With A Normal Software Engineer']));
+
+      await VideoModel.addvideo('https://www.youtube.com/watch?v=U0YdO6zGSHk', 'Top 10 Most Common Job Interview Questions ANSWERED');
+      videos.add(VideoModel(video_id: 'https://www.youtube.com/watch?v=U0YdO6zGSHk', video_title: 'Top 10 Most Common Job Interview Questions ANSWERED'));
+
+      await VideoModel.addvideo('https://www.youtube.com/watch?v=ERJh8mZR5Rs', 'The Top Paying Tech Companies');
+      videos.add(VideoModel(video_id: 'https://www.youtube.com/watch?v=ERJh8mZR5Rs', video_title: 'The Top Paying Tech Companies'));
+
+      await VideoModel.addvideo('https://www.youtube.com/watch?v=rw4s4M3hFfs', 'Google Coding Interview With A Normal Software Engineer');
+      videos.add(VideoModel(video_id: 'https://www.youtube.com/watch?v=rw4s4M3hFfs', video_title: 'Google Coding Interview With A Normal Software Engineer'));
     }
     _videos
     ..clear()
@@ -31,15 +38,12 @@ class VideoPresenter {
   } finally {
     yt.close();}
 
-    if (_videos.isEmpty) {
-    await VideoModel.addvideo([videoid], [title]);
-  } else {
-    _videos[0].video_ids.add(videoid);
-    _videos[0].video_titles.add(title);
-    await VideoModel.addvideo(_videos[0].video_ids, _videos[0].video_titles);
-  }}
+    _videos.add(VideoModel(video_id: videoid, video_title: title));
+    await VideoModel.addvideo(videoid, title);
+  }
 
-  Future<void> deletevideo(String id) async {
-    await _videos[0].removevideo(id);
+  Future<void> deletevideo(VideoModel id) async {
+    _videos.removeWhere((item) => item.video_id == id.video_id);
+    await VideoModel.removevideo(id.video_id);
   }
 }

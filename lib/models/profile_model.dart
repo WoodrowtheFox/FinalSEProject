@@ -11,28 +11,27 @@ class ProfileModel {
     this.name = ' ',
     this.url = '',
     this.Notification = false,
-    this.lightmode = false,
+    this.lightmode = true,
   });
 
   static final _firestore = FirebaseFirestore.instance;
   static final _auth = FirebaseAuth.instance;
   
-  static Future<List<ProfileModel>> fetchUserData() async {
+  static Future<ProfileModel> fetchUserData() async {
     final userID = _auth.currentUser?.uid;
-    if(userID == null) return [];
+    if(userID == null) return ProfileModel();
 
     final doc = await _firestore.collection('profile').doc(userID).get();
 
   if (doc.exists) {
     final data = doc.data()!;
-    return [
+    return 
       ProfileModel(
         name: data['name'] ?? '',
         url: data['url'] ?? '',
-      )
-    ];
+      );
   }
-  return [];
+  return ProfileModel();
 }
 
   static Future<void> updateimageurl(String url) async{
@@ -75,7 +74,7 @@ class ProfileModel {
      DocumentReference userRef = FirebaseFirestore.instance.collection('profile').doc(userID);
 
      await userRef.update({
-      'lightmode' : lightmode
+      'lightmode' : !lightmode
       });
   }
 
@@ -92,7 +91,7 @@ class ProfileModel {
       'name': name,
       'url' : '',
       'notifications' : false,
-      'lightmode' : false,
+      'lightmode' : true,
     });}
   }
 }

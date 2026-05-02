@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:finaleproject/models/video_model.dart';
 import 'package:finaleproject/presenters/video_presenter.dart';
 import 'package:flutter/services.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
@@ -22,7 +23,7 @@ class _Videos extends State<VideoView> {
 
   final youtube = TextEditingController();
   String? videoid;
-  String? deleteid;
+  VideoModel? deleteid;
 
   List<YoutubePlayerController> thumbnails = [];
 
@@ -53,8 +54,8 @@ class _Videos extends State<VideoView> {
 
       final videos = videoPresenter.video;
       if(videos.isNotEmpty){
-      for(String i in videoPresenter.video[0].video_ids){
-        String? id = YoutubePlayer.convertUrlToId(i);
+      for(VideoModel i in videoPresenter.video){
+        String? id = YoutubePlayer.convertUrlToId(i.video_id);
         var controller = YoutubePlayerController(initialVideoId: id ?? '', flags: YoutubePlayerFlags(autoPlay: false, mute: false));
         controller.addListener(() {
           if (mounted && controller.metadata.title.isNotEmpty) {
@@ -111,6 +112,10 @@ class _Videos extends State<VideoView> {
               },
               child: const Text('Add Your Video'),
             ),
+            TextButton(
+              onPressed: () {Navigator.pop(context);},
+              child: const Text('Cancel'),
+            ),
             ],
         ),
         ));
@@ -135,7 +140,7 @@ class _Videos extends State<VideoView> {
               SizedBox(
                 height: 30,
                 width: 75,
-                child : DropdownButton<String>(
+                child : DropdownButton<VideoModel>(
                 hint: const Text(
                   'Which Video do you want to Remove?',
                   ),
@@ -148,24 +153,28 @@ class _Videos extends State<VideoView> {
                     });
                   },
                   items: [
-                    const DropdownMenuItem<String>(
-                      value: ' ',
+                    const DropdownMenuItem<VideoModel>(
+                      value: null,
                       child: Text('Please select the video title'),
                     ),
-                    ...videoPresenter.video[0].video_titles.map(
-                      (name) => DropdownMenuItem(value: name, child: Text(name)),
+                    ...videoPresenter.video.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.video_title)),
                     ),
                   ],
                 ),),
               TextButton(
               onPressed: () async{
-                  await videoPresenter.deletevideo(deleteid ?? '');
+                  await videoPresenter.deletevideo(deleteid ?? VideoModel(video_id: "", video_title: ""));
                   await loadvideos();
                   setState((){});
                   deleteid = null;
                   Navigator.pop(context);
               },
               child: const Text('Delete Video'),
+            ),
+            TextButton(
+              onPressed: () {Navigator.pop(context);},
+              child: const Text('Cancel'),
             ),
             ],
           ),
@@ -243,7 +252,7 @@ class _Videos extends State<VideoView> {
         itemCount: thumbnails.length,
         itemBuilder: (context, index){
           final video_url = thumbnails[index].initialVideoId;
-          final title = videoPresenter.video[0].video_titles[index];
+          final title = videoPresenter.video[index].video_title;
           final String? thumbID = YoutubePlayer.convertUrlToId(video_url);
 
           if (thumbID == null || thumbID.isEmpty) {

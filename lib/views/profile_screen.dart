@@ -35,7 +35,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
   String url = '';
 
   bool Notification = false;
-  bool lightmode = false;
+  bool isDark = false;
 
   @override
   void initState(){
@@ -49,12 +49,10 @@ class _ProfileScreenState extends State<ProfileScreen>{
     } finally {
       if (mounted) {
         setState(() {
-          if(_profilePresenter.profile.isNotEmpty){
-            url = _profilePresenter.profile[0].url;
+            url = _profilePresenter.profile.url;
             _isLoading = false;
-            name_var = _profilePresenter.profile[0].name;
+            name_var = _profilePresenter.profile.name;
             name.text = name_var;
-          }
         });
       }
     }
@@ -173,9 +171,10 @@ class _ProfileScreenState extends State<ProfileScreen>{
         const SizedBox(height: 15),
         ElevatedButton.icon(
             onPressed: () => updateprofilepicture(),
-            icon: const Icon(Icons.picture_in_picture),
-            label: Text('Change Profile Picture'),
+            icon: Icon(Icons.picture_in_picture, color: Theme.of(context).colorScheme.onPrimary),
+            label: Text('Change Profile Picture', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)),
             style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
               minimumSize: const Size.fromHeight(50),
               foregroundColor: Colors.black,
               backgroundColor: Theme.of(context).colorScheme.primary,
@@ -184,9 +183,10 @@ class _ProfileScreenState extends State<ProfileScreen>{
         const SizedBox(height: 15),
           ElevatedButton.icon(
             onPressed: () => updatename(),
-            icon: const Icon(Icons.edit_attributes),
-            label: Text('Your name: $name_var'),
+            icon: Icon(Icons.edit_attributes, color: Theme.of(context).colorScheme.onPrimary),
+            label: Text('Your name: $name_var', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)),
             style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
               minimumSize: const Size.fromHeight(50),
               foregroundColor: Colors.black,
               backgroundColor: Theme.of(context).colorScheme.primary,
@@ -203,19 +203,20 @@ class _ProfileScreenState extends State<ProfileScreen>{
           Center(child: Text('Enable Notifications')),
           const SizedBox(height: 15),
           Switch(
-            value: lightmode, 
+            value: isDark, 
             onChanged: (bool value) {setState(() {
-              lightmode = value;
-              handlelightmode(lightmode);
+              isDark = value;
+              handlelightmode(isDark);
             });}, 
             activeThumbColor: Theme.of(context).colorScheme.primary,),
           Center(child: Text('Enable Dark Mode')),
           const SizedBox(height: 15),
           ElevatedButton.icon(
             onPressed: () => _logout(context),
-            icon: const Icon(Icons.logout),
-            label: const Text('Logout'),
+            icon: Icon(Icons.logout, color: Theme.of(context).colorScheme.onPrimary),
+            label: Text('Logout', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),),
             style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
               minimumSize: const Size.fromHeight(50),
               foregroundColor: Colors.black,
               backgroundColor: Theme.of(context).colorScheme.primary,

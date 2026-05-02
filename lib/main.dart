@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'views/home_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'models/notification_model.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,29 +12,40 @@ void main() async {
   runApp(const JobApp());
 }
 
+
 class JobApp extends StatelessWidget {
   const JobApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return  MaterialApp(
-      title: 'Job App',
-      //definitions of light/default theme stuff
-      theme: ThemeData(
-        colorScheme: ColorScheme.light().copyWith(
-          surface: Color(0xFFFFFDD0),
-          primary: Color(0xFF125D0D),
-        ),
-      ),
-      //definitions of dark theme stuff
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.dark().copyWith(
-          primary: Color(0xFF125D0D),
-        ),
-      ),
-      themeMode: ThemeMode.light,
-      home: const HomeScreen(),
-      
+    return ValueListenableBuilder(
+      valueListenable: themeNotifier,
+      builder: (_, ThemeMode currentMode, _) {
+        return  MaterialApp(
+          title: 'Job App',
+          //definitions of light/default theme stuff
+          theme: ThemeData(
+            colorScheme: ColorScheme.light().copyWith(
+              surface: Color(0xFFFFFDD0),
+              primary: Color(0xFF125D0D),
+              secondary: Color(0xFFE6E4BB),
+              onPrimary: Colors.white,
+            ),
+          ),
+          //definitions of dark theme stuff
+          darkTheme: ThemeData(
+            colorScheme: ColorScheme.dark().copyWith(
+              surface: Color(0xFF1C1C16),
+              primary: Color(0xFF82C87A),
+              secondary: Color(0xFF191913),
+              onPrimary: Colors.black,
+            ),
+          ),
+          themeMode: currentMode,
+          home: const SplashScreen(),
+          
+        );
+      }
     );
   }
 }
