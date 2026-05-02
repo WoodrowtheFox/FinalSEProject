@@ -25,6 +25,7 @@ dependencies:
   calendar_view: ^2.0.0
   google_sign_in: ^6.2.0
   scroll_wheel_selector: ^0.0.4
+  flutter_local_notifications: ^18.0.0
 
 dev_dependencies:
   flutter_test:
