@@ -13,6 +13,10 @@ class HomeScreen extends StatefulWidget{
 
 class MainScreen extends State<HomeScreen>{
   
+  String _getScreenName (int screen) {
+    return ["Home","Settings","Audios","Videos","Software Engineering"] [screen];
+  }
+
   @override
   void initState() {
     super.initState();
@@ -27,9 +31,7 @@ class MainScreen extends State<HomeScreen>{
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.secondary,
         centerTitle: true,
-        title: _selectedIndex == 0 ? 
-          Text('Home', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),) : 
-          Text('Dif. Screen '),
+        title: Text(_getScreenName(_selectedIndex), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),),
         leading: IconButton(
           icon: Icon(Icons.settings),
           onPressed: () => _onNavButtonTapped(1)
@@ -73,6 +75,7 @@ class MainScreen extends State<HomeScreen>{
       context: context,
       builder: (context) {
         return AlertDialog(
+          backgroundColor: Theme.of(context).colorScheme.surface,
           title: Text('IP information'),
           content: Text('- Software jobs dataset: Software Engineering Jobs & Salaries 2024 - Emre Öksüz\n' + 
                         '- AI job info dataset: 🤖 AI Job Impact & Salary Dataset (2015–2035) - Shreyash Gade\n' +
