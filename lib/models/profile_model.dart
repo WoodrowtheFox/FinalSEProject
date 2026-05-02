@@ -11,7 +11,7 @@ class ProfileModel {
     this.name = ' ',
     this.url = '',
     this.Notification = false,
-    this.lightmode = false,
+    this.lightmode = true,
   });
 
   static final _firestore = FirebaseFirestore.instance;
@@ -74,7 +74,7 @@ class ProfileModel {
      DocumentReference userRef = FirebaseFirestore.instance.collection('profile').doc(userID);
 
      await userRef.update({
-      'lightmode' : lightmode
+      'lightmode' : !lightmode
       });
   }
 
@@ -91,7 +91,7 @@ class ProfileModel {
       'name': name,
       'url' : '',
       'notifications' : false,
-      'lightmode' : false,
+      'lightmode' : true,
     });}
   }
 }
