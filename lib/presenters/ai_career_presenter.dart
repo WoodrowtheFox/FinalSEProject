@@ -8,6 +8,8 @@ class AiCareerPresenter implements JobsPresenter {
   final JobsView view;
   List<JobRow> _allRows = []; 
 
+  List<JobRow> get allRows => _allRows;
+
   AiCareerPresenter(this.view);
 
   @override
