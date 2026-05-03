@@ -2,129 +2,90 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:firebase_messaging/firebase_messaging.dart';
-
+import 'dart:async';
 
 class NotificationModel {
   static final FlutterLocalNotificationsPlugin _notifications =
       FlutterLocalNotificationsPlugin();
 
   static Future<void> initialize() async {
-    tz.initializeTimeZones(); //initialize timezone data, hardcode to this timezone 
+    tz.initializeTimeZones(); //initialize timezone data, hardcode to this timezone
     tz.setLocalLocation(tz.getLocation('America/Chicago'));
-    
 
     const AndroidInitializationSettings androidSettings =
-        AndroidInitializationSettings('@mipmap/ic_launcher'); // Use the app icon as the notification icon
+        AndroidInitializationSettings(
+          '@mipmap/ic_launcher',
+        ); // Use the app icon as the notification icon
 
     const InitializationSettings settings = InitializationSettings(
-      android: androidSettings,   
+      android: androidSettings,
     );
 
-    await _notifications.initialize(settings); // Initialize the notifications plugin with the specified settings
-
-    await _notifications   // Request the exact alarms permission 
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-        ?.requestExactAlarmsPermission();
-  }
+    await _notifications.initialize(
+      settings,
+    ); // Initialize the notifications plugin with the specified settings
 
   
-
-  static Future<void> scheduleNotification(DateTime tzBedTime) async {
-    
-    final tz.TZDateTime bedTime = _nextInstanceOfTime(tzBedTime.hour, tzBedTime.minute); //create a time instance for bedtime
-
-     
-
-    await _notifications.zonedSchedule(
-      0,
-      "30 Minutes Until Bedtime",   
-      "Time to Wind Down",
-      bedTime.subtract(const Duration(minutes: 30)),
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'sleep_reminder_channel',
-          'Sleep Reminders',
-          channelDescription: 'Channel for sleep reminder notifications',
-          importance: Importance.max,
-          priority: Priority.high,
-        ),
-      ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      //matchDateTimeComponents: DateTimeComponents.time,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
-    );
-
-    await _notifications.zonedSchedule(
-      1,  // Schedule a notification for bedtime
-      "It's Bedtime!",
-      "Time to Sleep",
-      bedTime,
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'sleep_reminder_channel',
-          'Sleep Reminders',
-          channelDescription: 'Channel for sleep reminder notifications',
-          importance: Importance.max,
-          priority: Priority.high,
-        ),
-      ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      //matchDateTimeComponents: DateTimeComponents.time,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
-    );
-
-    // await _notifications.show( //hardcoded for testing purposes, will trigger after sleep record is added
-    //   1,
-    //   "It's Bedtime!",
-    //   "Time to Sleep",
-    //   const NotificationDetails(
-    //     android: AndroidNotificationDetails(
-    //       'sleep_reminder_channel',
-    //       'Sleep Reminders',
-    //       channelDescription: 'Channel for sleep reminder notifications',
-    //       importance: Importance.max,
-    //       priority: Priority.high,
-    //     ),
-    //   ),
-    // );
   }
 
+static Timer? _timer; // Timer for repeating notifications
 
-  static tz.TZDateTime _nextInstanceOfTime(int hour, int minute) {  //helper function to convert DateTime to TZDateTime and ensure the notification is
-                                                                    // scheduled for the next occurrence of the specified time
-    final tz.TZDateTime now = tz.TZDateTime.now(tz.local);
-    tz.TZDateTime scheduledDate =
-        tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
-    if (scheduledDate.isBefore(now)) {
-      scheduledDate = scheduledDate.add(const Duration(days: 1));
+static Future<void> startRepeatingNotification() async { // Start a timer that triggers notification every 15 seconds
+    _timer = Timer.periodic(const Duration(seconds: 15), (timer)  {
+        if (notificationsEnabled) {
+             _notifications.show(
+                2,
+                'Check out these CS Jobs!', // Notification titles
+                'New jobs are waiting for you!',
+                const NotificationDetails( //Channel Specifications
+                    android: AndroidNotificationDetails( 
+                        'jobs_channel',
+                        'Job Notifications',
+                        importance: Importance.max,
+                        priority: Priority.high,
+                    ),
+                ),
+            );
+        }
+    });
+}
+
+static void setNotificationsEnabled(bool value) { // Method to enable/disable notifications and start/stop the timer accordingly
+    notificationsEnabled = value;
+    if (!value) {
+        _timer?.cancel();
+    } else {
+        startRepeatingNotification();
     }
-    return scheduledDate;
-  }
+}
 
-  static Future<void> initializeFCM() async {
+  //Firebase Cloud Messaging Notifications
+  static bool notificationsEnabled = true; // Default to true, can be updated based on user settings
+
+
+
+  static Future<void> initializeFCM(bool enabled) async {
+    notificationsEnabled = enabled;
     final messaging = FirebaseMessaging.instance;
-    
+
     await messaging.requestPermission();
 
-    
-    
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {// Listen for incoming messages while the app is in the foreground
+      if (notificationsEnabled) {  
         _notifications.show(
-            0,
-            message.notification?.title,
-            message.notification?.body,
-            const NotificationDetails(
-                android: AndroidNotificationDetails(
-                    'admin_channel',
-                    'Admin Notifications',
-                    importance: Importance.max,
-                    priority: Priority.high,
-                ),
+          0,
+          message.notification?.title,
+          message.notification?.body,
+          const NotificationDetails(
+            android: AndroidNotificationDetails(
+              'admin_channel',
+              'Admin Notifications',
+              importance: Importance.max,
+              priority: Priority.high,
             ),
+          ),
         );
+      }
     });
   }
 }
-
