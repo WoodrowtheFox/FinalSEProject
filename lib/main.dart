@@ -4,10 +4,34 @@ import 'views/home_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:finaleproject/views/theme_state.dart';
+import 'package:finaleproject/models/notification_model.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  await NotificationModel.initialize();
+  
+
+
+
+  final uid = FirebaseAuth.instance.currentUser?.uid; // Get the current user's UID to check their notification preference
+    bool notificationsEnabled = true;
+    
+    if (uid != null) {
+        final doc = await FirebaseFirestore.instance
+            .collection('profile')
+            .doc(uid)
+            .get();
+        notificationsEnabled = doc.data()?['notifications'] ?? true;
+    }
+    
+    await NotificationModel.initializeFCM(notificationsEnabled);
+
+    if (notificationsEnabled) { // Start the repeating notification timer if notifications are enabled
+      await NotificationModel.startRepeatingNotification();
+    }
+
   runApp(const JobApp());
 }
 

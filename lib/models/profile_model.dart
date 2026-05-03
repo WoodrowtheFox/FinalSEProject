@@ -29,6 +29,8 @@ class ProfileModel {
       ProfileModel(
         name: data['name'] ?? '',
         url: data['url'] ?? '',
+        Notification: data['notifications'] ?? false,
+        lightmode: data['lightmode'] ?? true,
       );
   }
   return ProfileModel();
