@@ -26,11 +26,11 @@ class GoalPresenter {
 
   Future<void> updatecomplete(GoalModel goal, bool iscomplete) async {
     _goals.firstWhere((item) => item.goalname == goal.goalname).iscomplete = iscomplete;
-    await GoalModel.updatecomplete(goal.goalname, iscomplete);
+    await GoalModel.updatecomplete(goal, goal.goalname, iscomplete);
   }
 
   Future<void> updateshortterm(GoalModel goal, bool shorttermgoal) async {
     _goals.firstWhere((item) => item.goalname == goal.goalname).shorttermgoal = shorttermgoal;
-    await GoalModel.updateshortterm(goal.goalname, shorttermgoal);
+    await GoalModel.updateshortterm(goal, goal.goalname, shorttermgoal);
   }
 }

@@ -40,7 +40,7 @@ class GoalModel {
     }).toList();
   }
 
-  static Future<void> updatecomplete(String goalname, bool complete) async {
+  static Future<void> updatecomplete(GoalModel goal, String goalname, bool complete) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
 
@@ -51,11 +51,17 @@ class GoalModel {
     .get();
 
     for (var doc in result.docs) {
-      await doc.reference.set({'iscomplete' : complete});
+      await doc.reference.set({
+        'shorttermgoal' : goal.shorttermgoal,
+        'userID' : userId,
+        'goaldescription' : goal.goaldescription,
+        'goalname' : goalname,
+        'iscomplete' : goal.iscomplete,
+      });
     }  
   }
 
-  static Future<void> updateshortterm(String goalname, bool shortterm) async {
+  static Future<void> updateshortterm(GoalModel goal, String goalname, bool shortterm) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
 
@@ -66,7 +72,13 @@ class GoalModel {
     .get();
 
     for (var doc in result.docs) {
-      await doc.reference.set({'shorttermgoal' : shortterm});
+      await doc.reference.set({
+        'shorttermgoal' : goal.shorttermgoal,
+        'userID' : userId,
+        'goaldescription' : goal.goaldescription,
+        'goalname' : goalname,
+        'iscomplete' : shortterm,
+      });
     }  
   }
 
