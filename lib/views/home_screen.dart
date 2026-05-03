@@ -1,6 +1,7 @@
 import 'package:finaleproject/views/profile_screen.dart';
 import 'package:finaleproject/views/sound_view.dart';
 import 'package:finaleproject/views/video_view.dart';
+import 'package:finaleproject/views/software_salaries_list_view.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget{
@@ -12,6 +13,10 @@ class HomeScreen extends StatefulWidget{
 
 class MainScreen extends State<HomeScreen>{
   
+  String _getScreenName (int screen) {
+    return ["Home","Settings","Audios","Videos","Software Engineering"] [screen];
+  }
+
   @override
   void initState() {
     super.initState();
@@ -24,13 +29,12 @@ class MainScreen extends State<HomeScreen>{
   Widget build(BuildContext context){
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.secondary,
         centerTitle: true,
-        title: _selectedIndex == 0 ? 
-          Text('Home', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),) : 
-          Text('Dif. Screen '),
+        title: Text(_getScreenName(_selectedIndex), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),),
         leading: IconButton(
           icon: Icon(Icons.settings),
-          onPressed: () => _onNavButtonTapped(0)
+          onPressed: () => _onNavButtonTapped(1)
         ),
         //homescreen button on the right
         actions: [
@@ -50,11 +54,13 @@ class MainScreen extends State<HomeScreen>{
           ProfileScreen(),
           SoundView(),
           VideoView(),
+          SoftwareJobsListView(),
         ],
       )
     );
   }
 
+  //Navigation button logic
   void _onNavButtonTapped(int index){
       setState(() {
         if (_selectedIndex == index && index == 1) {
@@ -63,48 +69,143 @@ class MainScreen extends State<HomeScreen>{
       });
   }
 
+  //shows intellectual property stuff
+  void _onIPButtonTapped(){
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: Theme.of(context).colorScheme.surface,
+          title: Text('IP information'),
+          content: Text('- Software jobs dataset: Software Engineering Jobs & Salaries 2024 - Emre Öksüz\n' + 
+                        '- AI job info dataset: 🤖 AI Job Impact & Salary Dataset (2015–2035) - Shreyash Gade\n' +
+                        '- All Images used are free-to-use stock images.',
+                        textAlign: TextAlign.center,
+          )
+        );
+      }
+    );
+  }
+
   //This is what will build the homescreen so that it can be used in the indexed stack
   Widget _buildHomeScreen(){
     return Column(
       children: [
         Row(         
-          spacing: 10, 
+          spacing: 25, 
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
               height: 315,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children:[
-                  Ink(
-                    height: 150,
-                    width: 150,
-                    decoration: const BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage('.../assets/graph.png'),
-                        fit: BoxFit.cover,
+              child: Expanded(
+                child: Column(
+                  spacing: 25,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children:[
+                    Text("Software\nEngineering", textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17
+                    )),
+                    Ink(
+                      height: 150,
+                      width: 150,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Theme.of(context).colorScheme.primary),
+                        borderRadius: BorderRadius.circular(5),
+                        image: DecorationImage(
+                          image: AssetImage('assets/Software.png'),
+                          fit: BoxFit.cover,
+                          )
+                        ),
+                        child: InkWell(
+                          onTap: () => _onNavButtonTapped(4),
+                          child: Stack(
+                            children: [
+                              Positioned(
+                                bottom: 0,
+                                left: 0,
+                                right: 0,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).colorScheme.primary.withValues(alpha: .67),
+                                    borderRadius: BorderRadius.only(bottomLeft: Radius.circular(4), bottomRight: Radius.circular(4))
+                                  ),
+                                  child: Text("See Jobs", textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.onPrimary))
+                                )
+                              )
+                            ]
+                          )
                         )
-                    ),
-                    child: InkWell(
-                      onTap: () {},
-                      child: Text("Hi")
+                      ),
+                    ElevatedButton.icon(
+                      onPressed: () {},
+                      icon: Icon(Icons.bookmark, color: Theme.of(context).colorScheme.onPrimary),
+                      label: Text("Saved Jobs", style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 15)),
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                        backgroundColor: Theme.of(context).colorScheme.primary,
+                        minimumSize: Size(150, 25)
+                      )
                     )
-                  ),
-                  Text("secondary button here")
-                ]
-              )
+                  ]
+                )
+              )  
             ),
             SizedBox(height: 315, child: VerticalDivider(color: Theme.of(context).colorScheme.primary, width: 0, thickness: 2,)),
             SizedBox(
               height: 315,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children:[
-                  Text("main button will be here"),
-                  Text("secondary button here")
-                ]
-              )
+              child: Expanded(
+                child: Column(
+                  spacing: 25,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children:[
+                    Text("AI\n", textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17
+                    )),
+                    Ink(
+                      height: 150,
+                      width: 150,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Theme.of(context).colorScheme.primary),
+                        borderRadius: BorderRadius.circular(5),
+                        image: DecorationImage(
+                          image: AssetImage('assets/AI.png'),
+                          fit: BoxFit.cover,
+                          )
+                        ),
+                        child: InkWell(
+                          onTap: () {},
+                          child: Stack(
+                            children: [
+                              Positioned(
+                                bottom: 0,
+                                left: 0,
+                                right: 0,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).colorScheme.primary.withValues(alpha: .67),
+                                    borderRadius: BorderRadius.only(bottomLeft: Radius.circular(4), bottomRight: Radius.circular(4))
+                                  ),
+                                  child: Text("See Jobs", textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.onPrimary))
+                                )
+                              )
+                            ]
+                          )
+                        )
+                      ),
+                    ElevatedButton.icon(
+                      onPressed: () {},
+                      icon: Icon(Icons.bookmark, color: Theme.of(context).colorScheme.onPrimary),
+                      label: Text("Saved Jobs", style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 15)),
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                        backgroundColor: Theme.of(context).colorScheme.primary,
+                        minimumSize: Size(150, 25)
+                      )
+                    )
+                  ]
+                )
+              )  
             ),
           ]
         ),
@@ -151,6 +252,11 @@ class MainScreen extends State<HomeScreen>{
             )
           )
         ),
+        SizedBox(height: 175),
+        TextButton(
+          child: Text("Intellectual Property Information", textAlign: TextAlign.center , style: TextStyle(color: Colors.grey, fontStyle: FontStyle.italic)),
+          onPressed: () => _onIPButtonTapped(),
+        )
       ],
     );
   }
