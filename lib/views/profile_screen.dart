@@ -3,6 +3,7 @@ import '../presenters/auth_presenter.dart';
 import '../presenters/profile_presenter.dart';
 import 'login_screen.dart';
 import 'package:flutter/src/painting/image_provider.dart';
+import 'package:finaleproject/models/notification_model.dart';
 
 final AuthPresenter _presenter = AuthPresenter();
 final ProfilePresenter _profilePresenter = ProfilePresenter();
@@ -53,6 +54,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
             _isLoading = false;
             name_var = _profilePresenter.profile.name;
             name.text = name_var;
+            Notification = _profilePresenter.profile.Notification;
         });
       }
     }
@@ -129,8 +131,9 @@ class _ProfileScreenState extends State<ProfileScreen>{
         }      
       );
   }
-  void handlenotifications(bool value) async{
+  void handlenotifications(bool value) async {
     await _profilePresenter.togglenotification(value);
+    NotificationModel.notificationsEnabled = value;
   }
   void handlelightmode(bool value) async{
     await _profilePresenter.togglelightmode(value);
