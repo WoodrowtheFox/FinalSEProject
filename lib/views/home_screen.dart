@@ -1,3 +1,4 @@
+import 'package:finaleproject/views/ai_career_view.dart';
 import 'package:finaleproject/views/career_view.dart';
 import 'package:finaleproject/views/profile_screen.dart';
 import 'package:finaleproject/views/sound_view.dart';
@@ -15,7 +16,7 @@ class HomeScreen extends StatefulWidget{
 class MainScreen extends State<HomeScreen>{
   
   String _getScreenName (int screen) {
-    return ["Home","Settings","Audios","Videos","Software Engineering", "Career Goals"] [screen];
+    return ["Home","Settings","Audios","Videos","Software Engineering", "Career Goals", "AI Jobs"] [screen];
   }
 
   @override
@@ -56,6 +57,7 @@ class MainScreen extends State<HomeScreen>{
           SoundView(),
           VideoView(),
           SoftwareJobsListView(),
+          JobSearchScreen(),
           GoalView(),
         ],
       )
