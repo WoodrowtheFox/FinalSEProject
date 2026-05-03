@@ -31,8 +31,8 @@ class _Goal extends State<GoalView> {
   @override
   void dispose() {
     super.dispose();
-    goalname.clear();
-    goaldescription.clear();
+    goalname.dispose();
+    goaldescription.dispose();
   }
 
   @override
@@ -97,9 +97,6 @@ class _Goal extends State<GoalView> {
               Switch(
                 value: shorttermgoal, 
                 onChanged: (bool value) {
-                  setState(() {
-                    shorttermgoal = value;
-                  });
                   setDialogState(() => shorttermgoal = value);
                   }, 
                 activeThumbColor: Theme.of(context).colorScheme.primary,),
@@ -187,16 +184,16 @@ class _Goal extends State<GoalView> {
   });
   }
 
-  handlenotifications(GoalModel goal) async {
+  handlecomplete(GoalModel goal) async {
     await goalPresenter.updatecomplete(goal, iscomplete);
     loadgoal();
   }
 
   viewgoal(GoalModel goal) {
     if(goal.shorttermgoal ==  true){
-      isshortterm = 'Short Term Goal';
+      isshortterm = 'Long Term Goal';
     }
-    else{isshortterm = 'Long Term Goal';}
+    else{isshortterm = 'Short Term Goal';}
     showDialog(
       context: context,
       builder: (context) {
@@ -212,19 +209,21 @@ class _Goal extends State<GoalView> {
               Center(child: Text("Goal is a $isshortterm")),
               const SizedBox(height: 15),
               Center(child: Text("Description")),
-              Text(goal.goaldescription),
+              Center(child: Text(goal.goaldescription)),
               const SizedBox(height: 15),
               Center(child: Text("Is it Completed")),
               Switch(
-                value: iscomplete, 
-                onChanged: (bool value) {setState(() {
-                iscomplete = value;
-                
+                value: goal.iscomplete, 
+                onChanged: (bool value) {setDialogState(() {
+                goal.iscomplete = value;
+                handlecomplete(goal);
                 });}, 
                 activeThumbColor: Theme.of(context).colorScheme.primary,
                 ),
             TextButton(
-              onPressed: () {Navigator.pop(context);},
+              onPressed: () {
+                iscomplete = false;
+                Navigator.pop(context);},
               child: const Text('Close'),
             ),
             ],
@@ -253,19 +252,20 @@ class _Goal extends State<GoalView> {
         _isLoading
         ? const Center(child: CircularProgressIndicator())
         : ListView.separated(
-        separatorBuilder: (context, index) => const SizedBox(height: 30),
+        separatorBuilder: (context, index) => const SizedBox(height: 10),
         itemCount: goals.length,
         itemBuilder: (context, index){
           return SizedBox(
             height: 200,
             child: ListView(
               children: [
-                ElevatedButton(onPressed: viewgoal(goals[index]), 
+                ElevatedButton(
+                onPressed: () => viewgoal(goals[index]), 
                 child: 
                 Text(
-                  "View" + goals[index].goalname, 
+                  "View: " + goals[index].goalname, 
                   style: TextStyle(
-                    decoration: iscomplete ? TextDecoration.lineThrough : TextDecoration.none,
+                    decoration: goals[index].iscomplete ? TextDecoration.lineThrough : TextDecoration.none,
                     decorationColor: Colors.black,
                     decorationThickness: 5.0
                   ))),

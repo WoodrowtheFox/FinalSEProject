@@ -57,8 +57,8 @@ class MainScreen extends State<HomeScreen>{
           SoundView(),
           VideoView(),
           SoftwareJobsListView(),
-          JobSearchScreen(),
           GoalView(),
+          JobSearchScreen(),
         ],
       )
     );
@@ -178,7 +178,7 @@ class MainScreen extends State<HomeScreen>{
                           )
                         ),
                         child: InkWell(
-                          onTap: () {},
+                          onTap: () => _onNavButtonTapped(6),
                           child: Stack(
                             children: [
                               Positioned(

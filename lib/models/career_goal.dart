@@ -33,8 +33,8 @@ class GoalModel {
       return GoalModel(
         goalname: data['goalname'] ?? '',
         goaldescription: data['goaldescription'] ?? '',
-        iscomplete: data['iscomplete'],
-        shorttermgoal: data['shorttermgoal'],
+        iscomplete: data['iscomplete'] ?? false,
+        shorttermgoal: data['shorttermgoal'] ?? false,
         userID: data['userID'] ?? '',
       );
     }).toList();
