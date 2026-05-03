@@ -3,6 +3,7 @@ import 'package:finaleproject/views/sound_view.dart';
 import 'package:finaleproject/views/video_view.dart';
 import 'package:finaleproject/views/software_salaries_list_view.dart';
 import 'package:flutter/material.dart';
+import '../views/ai_career_view.dart';
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -55,6 +56,7 @@ class MainScreen extends State<HomeScreen>{
           SoundView(),
           VideoView(),
           SoftwareJobsListView(),
+          JobSearchScreen()
         ],
       )
     );
