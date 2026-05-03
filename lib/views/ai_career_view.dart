@@ -62,7 +62,7 @@ class _JobSearchScreenState extends State<JobSearchScreen> implements JobsView {
                       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       child: ListTile(
                         title: Text(
-                          job.getValue('Job Title'),
+                          job.getValue('job_title'),
                           style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                         subtitle: Column(

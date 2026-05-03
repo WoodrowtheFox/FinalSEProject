@@ -29,15 +29,16 @@ class AiCareerPresenter implements JobsPresenter {
     }
   }
 
-  // Search Logic
+  // Updated Search Logic in AiCareerPresenter
   void filterJobs(String query) {
     if (query.isEmpty) {
       view.showRows(_allRows);
     } else {
       final filtered = _allRows.where((row) {
-        final title = row.getValue('Job Title').toLowerCase();
+        final title = row.getValue('job_title')?.toString().toLowerCase() ?? "";
         return title.contains(query.toLowerCase());
       }).toList();
+      
       view.showRows(filtered);
     }
   }
