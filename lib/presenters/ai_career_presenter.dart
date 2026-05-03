@@ -6,8 +6,7 @@ import '../views/software_salaries_detail_view.dart';
 
 class AiCareerPresenter implements JobsPresenter {
   final JobsView view;
-
-  static const path = CSVReader.jobsDataset;
+  List<JobRow> _allRows = []; 
 
   AiCareerPresenter(this.view);
 
@@ -15,14 +14,14 @@ class AiCareerPresenter implements JobsPresenter {
   Future<void> loadData() async {
     view.showLoading();
     try {
-      final allRows = await CSVReader.readCSV(path);
+      final allRows = await CSVReader.readCSV(CSVReader.jobsDataset);
       final keys = allRows.first.map((e) => e.toString()).toList();
 
-      final rows = allRows.sublist(1).map((row) {
+      _allRows = allRows.sublist(1).map((row) {
         return JobRow(Map.fromIterables(keys, row));
       }).toList();
 
-      view.showRows(rows);
+      view.showRows(_allRows);
     } catch (e) {
       view.showError(e.toString());
     } finally {
@@ -30,13 +29,24 @@ class AiCareerPresenter implements JobsPresenter {
     }
   }
 
+  // Search Logic
+  void filterJobs(String query) {
+    if (query.isEmpty) {
+      view.showRows(_allRows);
+    } else {
+      final filtered = _allRows.where((row) {
+        final title = row.getValue('Job Title').toLowerCase();
+        return title.contains(query.toLowerCase());
+      }).toList();
+      view.showRows(filtered);
+    }
+  }
+
   @override
   void onRowTapped(JobRow row, BuildContext context) {
-    // Navigate to the detail view, passing the row
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => JobDetailView(row: row)),
     );
   }
-
 }
