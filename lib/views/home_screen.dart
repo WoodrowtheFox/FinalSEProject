@@ -1,3 +1,4 @@
+import 'package:finaleproject/views/career_view.dart';
 import 'package:finaleproject/views/profile_screen.dart';
 import 'package:finaleproject/views/sound_view.dart';
 import 'package:finaleproject/views/video_view.dart';
@@ -14,7 +15,7 @@ class HomeScreen extends StatefulWidget{
 class MainScreen extends State<HomeScreen>{
   
   String _getScreenName (int screen) {
-    return ["Home","Settings","Audios","Videos","Software Engineering"] [screen];
+    return ["Home","Settings","Audios","Videos","Software Engineering", "Career Goals"] [screen];
   }
 
   @override
@@ -55,6 +56,7 @@ class MainScreen extends State<HomeScreen>{
           SoundView(),
           VideoView(),
           SoftwareJobsListView(),
+          GoalView(),
         ],
       )
     );
@@ -242,7 +244,7 @@ class MainScreen extends State<HomeScreen>{
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 25),
           child: ElevatedButton.icon(
-            onPressed: () => _onNavButtonTapped(0), 
+            onPressed: () => _onNavButtonTapped(5), 
             icon: Icon(Icons.book, color: Theme.of(context).colorScheme.onPrimary, size: 20),
             label: Text('Career Goals', style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.onPrimary)),
             style: ElevatedButton.styleFrom(

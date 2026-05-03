@@ -96,11 +96,14 @@ class _Goal extends State<GoalView> {
               const SizedBox(height: 15),
               Switch(
                 value: shorttermgoal, 
-                onChanged: (bool value) {setState(() {
-                shorttermgoal = value;
-                });}, 
+                onChanged: (bool value) {
+                  setState(() {
+                    shorttermgoal = value;
+                  });
+                  setDialogState(() => shorttermgoal = value);
+                  }, 
                 activeThumbColor: Theme.of(context).colorScheme.primary,),
-              Center(child: Text('Enable Notifications')),
+              Center(child: Text('Is it a Long Term Goal')),
               const SizedBox(height: 15),
               TextButton(
               onPressed: () async{
@@ -236,7 +239,7 @@ class _Goal extends State<GoalView> {
   Widget build(BuildContext context){
     final goals = goalPresenter.goal;
     return Scaffold(
-      appBar: AppBar(title: const Text('Sounds'),
+      appBar: AppBar(title: const Text('Goals'),
       actions: [
         IconButton(
           icon: const Icon(
