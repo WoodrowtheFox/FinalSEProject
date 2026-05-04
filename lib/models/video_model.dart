@@ -51,6 +51,7 @@ class VideoModel {
     var result = await _firestore
     .collection('youtube_ids')
     .where('video_id', isEqualTo: id)
+    .where('userID', isEqualTo: userId)
     .limit(1)
     .get();
 

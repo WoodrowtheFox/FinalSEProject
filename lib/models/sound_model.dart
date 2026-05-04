@@ -38,7 +38,7 @@ class SoundModel {
     }).toList();
   }
 
-  static Future<void> addvideo(String sound_id, String sound_title) async {
+  static Future<void> addsound(String sound_id, String sound_title) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
     
@@ -48,10 +48,14 @@ class SoundModel {
       'sound_title' : sound_title,
     });
   }
-  static Future<void> removevideo(String id) async {
+  static Future<void> removesound(String id) async {
+    final userId = _auth.currentUser?.uid;
+    if (userId == null) return;
+
     var result = await _firestore
     .collection('sounds')
     .where('sound_id', isEqualTo: id)
+    .where('userID', isEqualTo: userId)
     .limit(1)
     .get();
 
