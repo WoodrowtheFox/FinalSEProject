@@ -272,7 +272,7 @@ class MainScreen extends State<HomeScreen>{
             )
           )
         ),
-        SizedBox(height: 175),
+        SizedBox(height: 100),
         TextButton(
           child: Text("Intellectual Property Information", textAlign: TextAlign.center , style: TextStyle(color: Colors.grey, fontStyle: FontStyle.italic)),
           onPressed: () => _onIPButtonTapped(),

@@ -62,6 +62,7 @@ class _Goal extends State<GoalView> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
         return AlertDialog(
+          backgroundColor: Theme.of(context).colorScheme.surface,
           title: const Text('Add a Goal?'),
           content: SizedBox(
             height: 200,

@@ -77,17 +77,32 @@ class _AlarmViewState extends State<AlarmView> {
             const SizedBox(height: 20),  
             ElevatedButton(//button to pick date and time
               onPressed: _pickDateTime,
-              child: const Text('Pick Date & Time'),
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                minimumSize: Size(100, 40)
+              ),
+              child: Text('Pick Date & Time', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)),
             ),
             const SizedBox(height: 10),
             ElevatedButton( //button to set the alarm
               onPressed: _setAlarm,
-              child: const Text('Set Alarm'),
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                minimumSize: Size(100, 40)
+              ),
+              child: Text('Set Alarm', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)),
             ),
             const SizedBox(height: 10),
             ElevatedButton( //button to cancel the alarm or stop it if it's already ringing
               onPressed: _cancelAlarm,
-              child: const Text('Stop Alarm'),
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                minimumSize: Size(100, 40)
+              ),
+              child: Text('Stop Alarm', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)),
             ),
           ],
         ),
