@@ -115,8 +115,9 @@ class _LoginScreenState extends State<LoginScreen>{
               decoration: const InputDecoration(labelText: 'Password'),
             ),
             const SizedBox(height: 20),
-            ElevatedButton.icon(onPressed: _handleLogin, icon: const Icon(Icons.upload), label: const Text('Login with Email and Password'), style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
+            ElevatedButton.icon(onPressed: _handleLogin, icon: Icon(Icons.upload, color: Theme.of(context).colorScheme.onPrimary), label: Text('Login with Email and Password', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)), style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                backgroundColor: Theme.of(context).colorScheme.primary,
                 minimumSize: const Size.fromHeight(50),
               ),),
             const SizedBox(height: 20),
@@ -130,10 +131,11 @@ class _LoginScreenState extends State<LoginScreen>{
                   }
                 }
               }, 
-              icon: const Icon(Icons.android_rounded),
-              label: const Text('Sign in with Google'),
+              icon: Icon(Icons.android_rounded, color: Theme.of(context).colorScheme.onPrimary),
+              label: Text('Sign in with Google', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                backgroundColor: Theme.of(context).colorScheme.primary,
                 minimumSize: const Size.fromHeight(50),
               ),
               ),
@@ -142,10 +144,11 @@ class _LoginScreenState extends State<LoginScreen>{
               onPressed: () async {
                 await _handleGuest();
                 }, 
-              icon: const Icon(Icons.question_mark_outlined),
-              label: const Text('Sign in as a Guest'),
+              icon: Icon(Icons.question_mark_outlined, color: Theme.of(context).colorScheme.onPrimary),
+              label: Text('Sign in as a Guest', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                backgroundColor: Theme.of(context).colorScheme.primary,
                 minimumSize: const Size.fromHeight(50),
               ),
               ),
@@ -157,10 +160,11 @@ class _LoginScreenState extends State<LoginScreen>{
                   MaterialPageRoute(builder: (_) => const SignupScreen()),
                   );
               }, 
-              icon: const Icon(Icons.person), 
-              label: const Text('Dont have an Account? Sign Up'), 
+              icon: Icon(Icons.person, color: Theme.of(context).colorScheme.onPrimary), 
+              label: Text('Dont have an Account? Sign Up', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)), 
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                backgroundColor: Theme.of(context).colorScheme.primary,
                 minimumSize: const Size.fromHeight(50),
               ),),
             const SizedBox(height: 20),
@@ -168,10 +172,11 @@ class _LoginScreenState extends State<LoginScreen>{
               onPressed: () async {
                 await FirebaseAuth.instance.sendPasswordResetEmail(email: _emailcontroller.text.trim());
               }, 
-              icon: const Icon(Icons.question_mark), 
-              label: const Text('Forgot Password? Send a Password Reset Email'), 
+              icon: Icon(Icons.question_mark, color: Theme.of(context).colorScheme.onPrimary), 
+              label: Text('Forgot Password? Send a Password Reset Email', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)), 
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                backgroundColor: Theme.of(context).colorScheme.primary,
                 minimumSize: const Size.fromHeight(50),
               ),),
           ],

@@ -55,6 +55,19 @@ class JobApp extends StatelessWidget {
               secondary: Color(0xFFE6E4BB),
               onPrimary: Colors.white,
             ),
+            timePickerTheme: TimePickerThemeData(
+              dayPeriodColor: Color(0xFF125D0D).withValues(alpha: .75),
+              hourMinuteColor: WidgetStateColor.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return Color(0xFF125D0D);
+                } else {
+                  return Color(0xFFFFFDD0);
+                }
+              }),
+              entryModeIconColor: Color(0xFF125D0D),
+              backgroundColor: Color(0xFFFFFDD0),
+              dialBackgroundColor: Color(0xFFE6E4BB)
+            )
           ),
           //definitions of dark theme stuff
           darkTheme: ThemeData(
@@ -64,6 +77,19 @@ class JobApp extends StatelessWidget {
               secondary: Color(0xFF191913),
               onPrimary: Colors.black,
             ),
+            timePickerTheme: TimePickerThemeData(
+              dayPeriodColor: Color(0xFF82C87A).withValues(alpha: .75),
+              hourMinuteColor: WidgetStateColor.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return Color(0xFF82C87A);
+                } else {
+                  return Color(0xFF1C1C16);
+                }
+              }),
+              entryModeIconColor: Color(0xFF82C87A),
+              backgroundColor: Color(0xFF1C1C16),
+              dialBackgroundColor: Color(0xFF191913)
+            )
           ),
           themeMode: currentMode,
           home: const SplashScreen(),
