@@ -3,6 +3,7 @@ import '../presenters/ai_career_presenter.dart';
 import '../models/softwareSalaries_row.dart';
 import '../views/softwareSalaries_viewContract.dart';
 import '../views/skill_investment_view.dart'; 
+import '../views/riskAnalysis_view.dart';
 
 class JobSearchScreen extends StatefulWidget {
   const JobSearchScreen({super.key});
@@ -41,7 +42,7 @@ class _JobSearchScreenState extends State<JobSearchScreen> implements JobsView {
     final colorScheme = Theme.of(context).colorScheme;
 
     return DefaultTabController(
-      length: 2, // Define the number of tabs
+      length: 3, // Define the number of tabs
       child: Scaffold(
         appBar: AppBar(
           title: const Text('AI Job Center'),
@@ -52,6 +53,7 @@ class _JobSearchScreenState extends State<JobSearchScreen> implements JobsView {
             tabs: const [
               Tab(icon: Icon(Icons.search), text: "Search"),
               Tab(icon: Icon(Icons.trending_up), text: "Skill Demand"),
+              Tab(icon: Icon(Icons.warning), text: "AI Risk",), 
             ],
           ),
         ),
@@ -60,6 +62,7 @@ class _JobSearchScreenState extends State<JobSearchScreen> implements JobsView {
           children: [
             _buildSearchListTab(), 
             SkillDemandScreen(allJobs: _presenter.allRows),
+            RiskAnalysisView(),
           ],
         ),
       ),
