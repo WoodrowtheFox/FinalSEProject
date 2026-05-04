@@ -6,12 +6,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:finaleproject/views/theme_state.dart';
 import 'package:finaleproject/models/notification_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:alarm/alarm.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   await NotificationModel.initialize();
-  
+  await Alarm.init();
 
 
 

@@ -5,6 +5,7 @@ import 'package:finaleproject/views/sound_view.dart';
 import 'package:finaleproject/views/video_view.dart';
 import 'package:finaleproject/views/software_salaries_list_view.dart';
 import 'package:flutter/material.dart';
+import 'package:finaleproject/views/alarm_view.dart';
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -16,7 +17,7 @@ class HomeScreen extends StatefulWidget{
 class MainScreen extends State<HomeScreen>{
   
   String _getScreenName (int screen) {
-    return ["Home","Settings","Audios","Videos","Software Engineering", "Career Goals", "AI Jobs"] [screen];
+    return ["Home","Settings","Audios","Videos","Software Engineering", "Career Goals", "AI Jobs", "Alarm"] [screen];
   }
 
   @override
@@ -59,6 +60,7 @@ class MainScreen extends State<HomeScreen>{
           SoftwareJobsListView(),
           GoalView(),
           JobSearchScreen(),
+          AlarmView(),
         ],
       )
     );
@@ -249,6 +251,20 @@ class MainScreen extends State<HomeScreen>{
             onPressed: () => _onNavButtonTapped(5), 
             icon: Icon(Icons.book, color: Theme.of(context).colorScheme.onPrimary, size: 20),
             label: Text('Career Goals', style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.onPrimary)),
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              minimumSize: Size(double.infinity, 50)
+            )
+          )
+        ),
+        SizedBox(height: 25),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 25),
+          child: ElevatedButton.icon(
+            onPressed: () => _onNavButtonTapped(7),
+            icon: Icon(Icons.alarm, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Alarm', style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.onPrimary)),
             style: ElevatedButton.styleFrom(
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
               backgroundColor: Theme.of(context).colorScheme.primary,
