@@ -256,7 +256,7 @@ class _Goal extends State<GoalView> {
         itemCount: goals.length,
         itemBuilder: (context, index){
           return SizedBox(
-            height: 200,
+            height: 50,
             child: ListView(
               children: [
                 ElevatedButton(

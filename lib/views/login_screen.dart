@@ -53,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen>{
     }}
   }
 
-  void _handleGuest() async {
+  _handleGuest() async {
     final error = await _presenter.login(
       "guestemail@gmail.com",
       "iamaguest",
@@ -86,13 +86,6 @@ class _LoginScreenState extends State<LoginScreen>{
 
     final UserCredential userCredential =
         await FirebaseAuth.instance.signInWithCredential(credential);
-    
-    if (mounted) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
-      );
-    }
     
     return userCredential;
 
@@ -129,8 +122,14 @@ class _LoginScreenState extends State<LoginScreen>{
             const SizedBox(height: 20),
             ElevatedButton.icon(
               onPressed: () async {
-                await signInWithGoogle();
-                await _profilepresenter.addProfile(' ');}, 
+                UserCredential? user = await signInWithGoogle();
+                if(user != null && mounted){
+                  await _profilepresenter.addProfile(' ');
+                  if(mounted){
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const HomeScreen()));
+                  }
+                }
+              }, 
               icon: const Icon(Icons.android_rounded),
               label: const Text('Sign in with Google'),
               style: ElevatedButton.styleFrom(
@@ -141,7 +140,7 @@ class _LoginScreenState extends State<LoginScreen>{
             const SizedBox(height: 20),
             ElevatedButton.icon(
               onPressed: () async {
-                await _handleGuest;
+                await _handleGuest();
                 }, 
               icon: const Icon(Icons.question_mark_outlined),
               label: const Text('Sign in as a Guest'),
