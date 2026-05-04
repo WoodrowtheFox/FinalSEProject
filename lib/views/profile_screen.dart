@@ -133,7 +133,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
   }
   void handlenotifications(bool value) async {
     await _profilePresenter.togglenotification(value);
-    NotificationModel.notificationsEnabled = value;
+    NotificationModel.setNotificationsEnabled(value);
   }
   void handlelightmode(bool value) async{
     await _profilePresenter.togglelightmode(value);
