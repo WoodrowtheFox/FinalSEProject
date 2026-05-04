@@ -69,10 +69,11 @@ class _SignupScreenState extends State<SignupScreen> {
           const SizedBox(height: 20),
           ElevatedButton.icon(
               onPressed: () {_handleSignup();},
-              icon: const Icon(Icons.arrow_circle_down), 
-              label: const Text('Sign Up with Email and Password'), 
+              icon: Icon(Icons.arrow_circle_down, color: Theme.of(context).colorScheme.onPrimary), 
+              label: Text('Sign Up with Email and Password', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)), 
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                backgroundColor: Theme.of(context).colorScheme.primary,
                 minimumSize: const Size.fromHeight(50),
               ),),
           const SizedBox(height: 20),
@@ -83,10 +84,11 @@ class _SignupScreenState extends State<SignupScreen> {
                   MaterialPageRoute(builder: (_) => const LoginScreen()),
             );
               },
-              icon: const Icon(Icons.arrow_back), 
-              label: const Text('Already have a Sleep Account? Log in'), 
+              icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.onPrimary), 
+              label: Text('Already have a Sleep Account? Log in', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)), 
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                backgroundColor: Theme.of(context).colorScheme.primary,
                 minimumSize: const Size.fromHeight(50),
               ),),
         ],  
